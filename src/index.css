@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #FBF3E2;
+  --card: #FFFBF2;
+  --text: #1F1A12;
+  --text-muted: #5E5343;
+  --btn-bg: #5C3D0E;
+  --btn-text: #FBF3E2;
+  --accent: #E9B949;
+  --success: #2F6B2F;
+  --border: #EADDBF;
+}
+
+.dark {
+  --bg: #0F0D08;
+  --card: #1A170F;
+  --text: #F3E9D2;
+  --text-muted: #BFB39A;
+  --btn-bg: #E9BC55;
+  --btn-text: #1F1A12;
+  --accent: #E9BC55;
+  --success: #6FAE5F;
+  --border: #3A3220;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+  margin: 0;
+  min-height: 100svh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card-surface {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(31, 26, 18, 0.06);
+}
