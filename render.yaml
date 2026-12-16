@@ -1,0 +1,21 @@
+# Unverified: not yet deployed. The index files are not in git and must be shipped separately.
+services:
+  - type: web
+    name: ekmat-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:create_app --factory --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7
+      - key: EVENT_API_URL
+        sync: false
+      - key: EVENT_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
