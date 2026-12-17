@@ -12,7 +12,7 @@ from app.features.search.router import router
 from app.features.search.service import SearchService
 from conftest import FakeEmbedder, make_row, unit
 
-QUERY = "soybean leaf spots"
+QUERY = "soybean field question"
 ODD_ANSWER = "  फवारणी   करावी​  २ मिली\tप्रति  लिटर\n"
 
 

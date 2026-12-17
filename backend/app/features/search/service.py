@@ -19,6 +19,7 @@ from app.features.search import grouping, narrowing
 from app.features.search.crops import named_crops
 from app.features.search.decision import confidence_level
 from app.features.search.followup import with_context
+from app.features.search.problems import matching
 from app.features.search.schemas import (Confidence, Group, Profile, Representative, SearchData,
                                          SearchRequest, Stats)
 from app.features.search.scope import out_of_scope
@@ -67,6 +68,10 @@ class SearchService:
                 positions = np.asarray(same)
             else:
                 crops = ()
+
+        fitting = matching(request.query, [f"{corpus.rows[p].question}\n{corpus.rows[p].answer}" for p in positions])
+        if fitting is not None:  # nothing fitting means no answer, never an answer to another problem
+            positions = np.asarray([positions[i] for i in fitting], dtype=int)
 
         hits = corpus.top_k(vector, positions, settings.top_k)
         score = hits[0][1] if hits else 0.0

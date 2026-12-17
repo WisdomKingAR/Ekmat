@@ -41,7 +41,7 @@ def test_margin_drops_rows_far_below_the_best(build_index):
     far = unit(0.6, 0.8)
     rows = [make_row(i, answer="spray neem") for i in range(3)]
     service = _service(build_index, rows, [unit(1), far, far], [unit(0, 0, 1), unit(0, 1), unit(0, 1)])
-    request = SearchRequest(query="aphids")
+    request = SearchRequest(query="field question")
     wide = service.rank(unit(1), request, Thresholds(0.5, 0.9, 0.9, "manual"))
     near = service.rank(unit(1), request, Thresholds(0.5, 0.9, 0.9, "manual", margin=0.05))
     assert [g.size for g in wide.groups] == [2, 1]
@@ -51,5 +51,5 @@ def test_margin_drops_rows_far_below_the_best(build_index):
 def test_narrowing_needs_two_rows_in_both_top_groups(build_index):
     rows = [make_row(0, crop="Cotton"), make_row(1, crop="Soybean")]
     service = _service(build_index, rows, [unit(1), unit(1)], [unit(1), unit(0, 1)])
-    data = service.rank(unit(1), SearchRequest(query="aphids"), Thresholds(0.5, 0.9, 0.9, "manual"))
+    data = service.rank(unit(1), SearchRequest(query="field question"), Thresholds(0.5, 0.9, 0.9, "manual"))
     assert data.status == "answered" and len(data.groups) == 2

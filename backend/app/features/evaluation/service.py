@@ -282,6 +282,7 @@ def _tune(corpus, settings, tune, vectors, retrieve, outcome, say, refusals=()):
             best_scores.append(found[0][1])
     t_low_grid = sorted(set(metrics.quantile_grid(best_scores, 8)))
     group_grid = metrics.quantile_grid(similarities, 6, lowest=0.5) or [1.0]  # upper half: lower merges most pairs
+    group_grid = [g for g in group_grid if g < 0.98] or group_grid  # 1.0 would switch grouping off
     say(f"sweeping {len(t_low_grid)} t_low x {len(group_grid)} group x {len(MARGINS)} margin values "
         f"on {len(tune)} tune and {len(refusals)} refusal queries")
 

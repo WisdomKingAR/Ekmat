@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:11:02Z",
+  "generatedAt": "2026-12-17T05:21:18Z",
   "sets": [
     {
       "id": "gold",
@@ -10,15 +10,15 @@
           "lang": "mr",
           "n": 6,
           "baselineTop1": 0.5,
-          "productTop1": 1.0,
+          "productTop1": 0.8333,
           "baselineTop3": 0.5,
-          "productTop3": 1.0
+          "productTop3": 0.8333
         },
         {
           "lang": "hi",
           "n": 6,
           "baselineTop1": 0.6667,
-          "productTop1": 0.6667,
+          "productTop1": 0.8333,
           "baselineTop3": 0.8333,
           "productTop3": 0.8333
         },
@@ -26,7 +26,7 @@
           "lang": "en",
           "n": 6,
           "baselineTop1": 0.8333,
-          "productTop1": 0.8333,
+          "productTop1": 1.0,
           "baselineTop3": 1.0,
           "productTop3": 1.0
         }
@@ -36,41 +36,41 @@
   "curve": [
     {
       "threshold": 0.5896,
-      "coverage": 1.0,
-      "accuracyWhenAnswered": 0.8333
+      "coverage": 0.9444,
+      "accuracyWhenAnswered": 0.9412
     },
     {
       "threshold": 0.6603,
-      "coverage": 1.0,
-      "accuracyWhenAnswered": 0.8333
+      "coverage": 0.9444,
+      "accuracyWhenAnswered": 0.9412
     },
     {
       "threshold": 0.7031,
-      "coverage": 1.0,
-      "accuracyWhenAnswered": 0.7778
+      "coverage": 0.9444,
+      "accuracyWhenAnswered": 0.8824
     },
     {
       "threshold": 0.7495,
       "coverage": 0.8889,
-      "accuracyWhenAnswered": 0.875
+      "accuracyWhenAnswered": 0.9375
     },
     {
-      "threshold": 0.7785,
-      "coverage": 0.6111,
-      "accuracyWhenAnswered": 0.9091
+      "threshold": 0.7783,
+      "coverage": 0.5556,
+      "accuracyWhenAnswered": 1.0
     },
     {
-      "threshold": 0.8019,
+      "threshold": 0.8018,
       "coverage": 0.4444,
       "accuracyWhenAnswered": 0.875
     },
     {
-      "threshold": 0.8501,
+      "threshold": 0.8504,
       "coverage": 0.1111,
       "accuracyWhenAnswered": 1.0
     },
     {
-      "threshold": 0.8729,
+      "threshold": 0.8726,
       "coverage": 0.0,
       "accuracyWhenAnswered": null
     }
@@ -85,8 +85,8 @@
     {
       "name": "Number guard on versus off",
       "metric": "top1",
-      "a": 0.8333,
-      "b": 0.7778
+      "a": 0.8889,
+      "b": 0.8333
     },
     {
       "name": "With versus without profile",
@@ -109,16 +109,10 @@
   ],
   "failures": [
     {
-      "query": "How can I protect mango fruit from fruit fly?",
-      "lang": "en",
-      "reason": "Correct row was ranked 2 or 3, not first",
-      "shown": "आंबा मोहोर संरक्षण:- नवीन पालवी येतेवेळी डेसीस २.८ - 9 मिलि, मोहोर येतेवेळी कराटे ६ मिली, १५ दिवसांनी कॉन्फिडोर ३ मिली, १५ दिवसांनी अक्टरा १ ग्राम, १५ दिवसांनी रोगर १० मिली किंवा कराटे ६ मिली/ १० लिटर पाण्यातून फवारावे."
-    },
-    {
-      "query": "गन्ने में लाल सड़न रोग की रोकथाम कैसे करें?",
-      "lang": "hi",
-      "reason": "Correct row was ranked 2 or 3, not first",
-      "shown": "रोको १५ ग्रॅम /१५ लिटर पाण्यामध्ये घेऊन फवारणी करावी (थियोफिनेट मिथाईल ७० % WDG)  बायोस्टॅड \n\nकिंव्हा\n  \n.­साफ ३० ग्रॅम / १५ लिटर पाण्यामध्ये घेऊन फवारणी करावी ( कार्बेन्डाझिम १२ % + मॅन्कोझेब ६३ % ) युपीएल \n\nया दोन बुरशीनाशकांपैकी एका बुरशीनाशकाचे आळणी करून घ्यावी पाठाच्या पाण्यामध्ये पंपाने हे बुरशीनाशक सोडावे यांनी आपल्या ऊस पिकांमधील तांबेरा रोगाचे नियंत्रण होईल धन्यवाद"
+      "query": "हरभऱ्यावरील भुरी रोग कसा नियंत्रित करावा?",
+      "lang": "mr",
+      "reason": "No match shown, although a correct row exists",
+      "shown": ""
     },
     {
       "query": "केले में ड्रिप से खाद देने का कार्यक्रम क्या है?",
@@ -131,9 +125,9 @@
     "rowsIndexed": 30000,
     "totalRowsAvailable": 540420,
     "vectorDim": 1024,
-    "indexSizeMb": 135.739,
-    "searchP50Ms": 9.844,
-    "searchP95Ms": 72.18,
+    "indexSizeMb": 135.743,
+    "searchP50Ms": 16.372,
+    "searchP95Ms": 133.816,
     "estHoursToEmbedAll": 12.094981562351013
   }
 }
