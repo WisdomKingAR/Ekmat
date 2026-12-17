@@ -27,6 +27,10 @@ question, and a new short problem such as "weed control" borrows only its crop. 
 two texts and Param 2 embeds the result. Replies are stored answers or fixed sentences written by the
 team. Follow ups are not part of the measured results.
 
+**Reading help.** The chat's own words follow the language you type in. Each answer card tidies
+greetings and stray dates (the original is one tap away) and lists chemical names and amounts found
+by plain pattern matching. Those key facts are not measured and can miss things, so read the answer.
+
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
 ## Results

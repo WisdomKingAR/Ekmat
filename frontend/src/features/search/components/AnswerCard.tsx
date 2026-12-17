@@ -1,8 +1,10 @@
+import { useState } from "react";
 import { ExpandableText } from "../../../components/ExpandableText";
 import { UI, displayName } from "../../../i18n/names";
 import { getStrings } from "../../../i18n/strings";
 import { useLang } from "../../../i18n/useLang";
 import type { AnswerGroup } from "../types";
+import { keyFacts, tidy } from "../facts";
 import { AnswerText } from "./AnswerText";
 
 interface AnswerCardProps {
@@ -15,8 +17,12 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
   const s = getStrings(lang);
   const { answerText, answerLang, crop } = group.representative;
   const textLang = ["mr", "hi", "en"].includes(answerLang) ? answerLang : undefined;
-  const districts = group.districts.slice(0, 3).map((d) => displayName(d, lang));
-  if (group.districts.length > 3) districts.push("…");
+  const [original, setOriginal] = useState(false);
+  const clean = tidy(answerText) || answerText;
+  const shown = original ? answerText : clean;
+  const facts = keyFacts(clean, lang);
+  const hasFacts = facts.names.length > 0 || facts.amounts.length > 0;
+  const districts = group.districts.slice(0, 2).map((d) => displayName(d, lang));
   const meta = [
     crop && displayName(crop, lang),
     s.search.years(group.yearFirst, group.yearLast),
@@ -39,13 +45,36 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
           {group.stale && <span className="px-2.5 py-1 rounded-md bg-red-700 text-white">{s.search.old}</span>}
         </div>
       )}
+      {hasFacts && (
+        <div className="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 text-sm text-[var(--text)] space-y-1">
+          <p className="font-bold">{UI[lang].facts}</p>
+          {facts.names.length > 0 && (
+            <p>
+              {UI[lang].chemicals}: <strong lang="en">{facts.names.join(", ")}</strong>
+            </p>
+          )}
+          {facts.amounts.length > 0 && (
+            <p>
+              {UI[lang].amounts}: <strong>{facts.amounts.join(", ")}</strong>
+            </p>
+          )}
+          <p className="text-xs text-[var(--text-muted)]">{UI[lang].check}</p>
+        </div>
+      )}
+      {answerLang === "mr" && lang !== "mr" && <p className="text-xs font-bold text-[var(--text-muted)]">{UI[lang].inMarathi}</p>}
       <ExpandableText
-        text={answerText}
+        key={String(original)}
+        text={shown}
         textLang={textLang}
         className={`leading-relaxed text-[var(--text)] ${isTop ? "text-lg" : "text-base"}`}
       >
-        <AnswerText text={answerText} />
+        {original ? <span className="whitespace-pre-wrap">{answerText}</span> : <AnswerText text={clean} />}
       </ExpandableText>
+      {clean !== answerText.trim() && (
+        <button type="button" onClick={() => setOriginal((v) => !v)} className="text-xs underline text-[var(--text-muted)] cursor-pointer">
+          {original ? UI[lang].tidy : UI[lang].original}
+        </button>
+      )}
       <p className="text-xs text-[var(--text-muted)] break-words">{meta.join(" · ")}</p>
     </article>
   );

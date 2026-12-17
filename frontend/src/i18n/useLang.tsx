@@ -35,6 +35,12 @@ export function LangProvider({ children }: { children: ReactNode }) {
   );
 }
 
+/** Makes one part of the page speak another language, such as a reply to a Hindi question. */
+export function LangOverride({ lang, children }: { lang: Lang; children: ReactNode }) {
+  const outer = useContext(LangContext);
+  return <LangContext.Provider value={{ ...outer, lang }}>{children}</LangContext.Provider>;
+}
+
 export function useLang() {
   return useContext(LangContext);
 }

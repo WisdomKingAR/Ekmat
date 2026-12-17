@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { UI } from "../../i18n/names";
 import { getStrings } from "../../i18n/strings";
-import { useLang } from "../../i18n/useLang";
+import { LangOverride, useLang } from "../../i18n/useLang";
 import { ApiError } from "../../lib/apiClient";
 import { postSearch } from "../search/api";
+import { typedLang } from "../search/facts";
 import { AnswerCard } from "../search/components/AnswerCard";
 import { ExampleQuestions } from "../search/components/ExampleQuestions";
 import { NarrowQuestion } from "../search/components/NarrowQuestion";
 import { SearchError } from "../search/components/SearchError";
-import type { Narrowing, SearchData, SearchRequest } from "../search/types";
+import type { Narrowing, SearchData, SearchRequest, UiLang } from "../search/types";
 
 const GREETING = /^\s*(hi|hello|hey|namaste|namaskar|नमस्कार|नमस्ते|राम राम)[\s!.]*$/i;
 const THANKS = /^\s*(thanks|thank you|ok|okay|धन्यवाद|शुक्रिया|ठीक है|बरं)[\s!.]*$/i;
@@ -26,6 +27,7 @@ interface Turn {
   id: number;
   text: string;
   request: SearchRequest | null;
+  lang: UiLang; // the language the farmer typed in
   reply: Reply;
 }
 
@@ -79,19 +81,20 @@ export function Chat() {
     if (query.length < 2 || busy) return;
     setText("");
     const id = Date.now();
+    const spoken = typedLang(query, lang);
     const kind = GREETING.test(query) ? "hello" : THANKS.test(query) ? "thanks" : null;
     if (kind) {
-      setTurns((all) => [...all, { id, text: query, request: null, reply: { phase: "fixed", kind } }]);
+      setTurns((all) => [...all, { id, text: query, request: null, lang: spoken, reply: { phase: "fixed", kind } }]);
       return;
     }
     const request: SearchRequest = {
       query,
       previousQuery: topic(),
-      uiLang: lang,
+      uiLang: spoken,
       profile: { districtId: null, cropId: null, season: null },
       narrowing: [],
     };
-    setTurns((all) => [...all, { id, text: query, request, reply: { phase: "loading" } }]);
+    setTurns((all) => [...all, { id, text: query, request, lang: spoken, reply: { phase: "loading" } }]);
     fetchReply(id, request);
   }
 
@@ -119,7 +122,9 @@ export function Chat() {
                 {turn.text}
               </p>
             </div>
-            <ReplyView turn={turn} onRetry={(narrowing) => turn.request && fetchReply(turn.id, { ...turn.request, narrowing })} />
+            <LangOverride lang={turn.lang}>
+              <ReplyView turn={turn} onRetry={(narrowing) => turn.request && fetchReply(turn.id, { ...turn.request, narrowing })} />
+            </LangOverride>
           </div>
         ))}
         <div ref={end} />
