@@ -15,7 +15,7 @@ interface AnswerCardProps {
 export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
   const { lang } = useLang();
   const s = getStrings(lang);
-  const { answerText, answerLang, crop } = group.representative;
+  const { answerText, answerLang, crop, queryText } = group.representative;
   const textLang = ["mr", "hi", "en"].includes(answerLang) ? answerLang : undefined;
   const [original, setOriginal] = useState(false);
   const clean = tidy(answerText) || answerText;
@@ -44,6 +44,11 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
           )}
           {group.stale && <span className="px-2.5 py-1 rounded-md bg-red-700 text-white">{s.search.old}</span>}
         </div>
+      )}
+      {queryText && (
+        <p className="text-sm text-[var(--text)] break-words">
+          <span className="font-bold">{UI[lang].askedFor}:</span> {tidy(queryText)}
+        </p>
       )}
       {hasFacts && (
         <div className="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 text-sm text-[var(--text)] space-y-1">

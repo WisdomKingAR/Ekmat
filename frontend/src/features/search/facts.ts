@@ -39,7 +39,7 @@ const NAMES: [RegExp, string][] = [
   [/chlorpyri|क्लोरो?पा[यइ]रीफॉ?ो?स/i, "Chlorpyrifos"],
   [/acetamiprid|[अए]सिटा?मा?प्रि?ड/i, "Acetamiprid"],
   [/flonicamid|फ्लोनी?कॅ?मी?ड/i, "Flonicamid"],
-  [/diafenthiuron|डायफेनथियुरोन/i, "Diafenthiuron"],
+  [/diafenthiuron|डायफेन[\u0900-\u097F]{0,4}रोन/i, "Diafenthiuron"],
   [/carbendazim|कार्बे?न्डाझि?म|बावीस्ट[ीि]न/i, "Carbendazim"],
   [/mancozeb|मॅ?न्कोझेब/i, "Mancozeb"],
   [/hexaconazole|हेक्[झस]ाकोना[झजॅ]+ोल/i, "Hexaconazole"],
