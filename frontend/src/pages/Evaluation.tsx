@@ -8,6 +8,19 @@ import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 import { useResource } from "../lib/useResource";
 
+type LangRow = EvaluationData["sets"][number]["byLang"][number];
+const SCORES = ["baselineTop1", "productTop1", "baselineTop3", "productTop3"] as const;
+
+/** "15/18 (83%)": the count matters more than the share on a set this small. */
+const score = (share: number | null, n: number | null, none: string) =>
+  share === null || n === null ? none : `${Math.round(share * n)}/${n} (${percent(share, none)})`;
+const total = (rows: LangRow[]) => rows.reduce((sum, r) => sum + (r.n ?? 0), 0) || null;
+function overall(rows: LangRow[], key: (typeof SCORES)[number]) {
+  const n = total(rows);
+  if (n === null || rows.some((r) => r.n !== null && r[key] === null)) return null;
+  return rows.reduce((sum, r) => sum + (r[key] ?? 0) * (r.n ?? 0), 0) / n;
+}
+
 const H2 = "text-lg font-bold text-[var(--text)]";
 const MUTED = "text-sm text-[var(--text-muted)]";
 
@@ -39,6 +52,12 @@ export function Evaluation() {
         </p>
       ) : (
         <>
+          <ul className="card-surface p-4 max-w-3xl space-y-1.5 list-disc pl-8 text-sm text-[var(--text)]">
+            {e.how.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+
           {data.generatedAt && (
             <p className={MUTED}>
               {e.generatedAt}: {data.generatedAt}
@@ -56,14 +75,18 @@ export function Evaluation() {
                   </p>
                   <DataTable
                     head={[e.colLanguage, e.colCount, e.baselineTop1, e.productTop1, e.baselineTop3, e.productTop3]}
-                    rows={set.byLang.map((row) => [
-                      s.languages[row.lang],
-                      count(row.n, none),
-                      percent(row.baselineTop1, none),
-                      percent(row.productTop1, none),
-                      percent(row.baselineTop3, none),
-                      percent(row.productTop3, none),
-                    ])}
+                    rows={[
+                      ...set.byLang.map((row) => [
+                        s.languages[row.lang],
+                        count(row.n, none),
+                        ...SCORES.map((key) => score(row[key], row.n, none)),
+                      ]),
+                      [
+                        <strong>{e.allRow}</strong>,
+                        count(total(set.byLang), none),
+                        ...SCORES.map((key) => <strong>{score(overall(set.byLang, key), total(set.byLang), none)}</strong>),
+                      ],
+                    ]}
                   />
                 </div>
               ))}
