@@ -48,7 +48,7 @@ export function displayName(name: string, lang: Lang): string {
 }
 
 export const UI = {
-  mr: { best: "सर्वात जवळचे उत्तर", more: (n: number) => `आणखी ${n} उत्तरे पहा`, less: "इतर उत्तरे लपवा", filter: "जिल्हा किंवा पीक निवडा" },
-  hi: { best: "सबसे मिलता जुलता उत्तर", more: (n: number) => `${n} और उत्तर देखें`, less: "बाकी उत्तर छिपाएं", filter: "जिला या फसल चुनें" },
-  en: { best: "Closest answer", more: (n: number) => `See ${n} more`, less: "Hide other answers", filter: "Choose district or crop" },
+  mr: { chat: "चॅट", hello: "नमस्कार! तुमच्या पिकाबद्दल प्रश्न विचारा. मी कॉल सेंटरने पूर्वी दिलेली उत्तरे दाखवतो.", thanks: "आपले स्वागत आहे. आणखी काही विचारायचे असल्यास लिहा.", about: "संदर्भ", fresh: "नवीन चॅट", best: "सर्वात जवळचे उत्तर", more: (n: number) => `आणखी ${n} उत्तरे पहा`, less: "इतर उत्तरे लपवा", filter: "जिल्हा किंवा पीक निवडा" },
+  hi: { chat: "चैट", hello: "नमस्ते! अपनी फसल के बारे में सवाल पूछें। मैं कॉल सेंटर के पहले दिए गए उत्तर दिखाता हूँ।", thanks: "आपका स्वागत है। और कुछ पूछना हो तो लिखें।", about: "संदर्भ", fresh: "नई चैट", best: "सबसे मिलता जुलता उत्तर", more: (n: number) => `${n} और उत्तर देखें`, less: "बाकी उत्तर छिपाएं", filter: "जिला या फसल चुनें" },
+  en: { chat: "Chat", hello: "Hello! Ask about your crop. I show answers the call centre gave before.", thanks: "You are welcome. Ask anything else about your crop.", about: "About", fresh: "New chat", best: "Closest answer", more: (n: number) => `See ${n} more`, less: "Hide other answers", filter: "Choose district or crop" },
 } as const;

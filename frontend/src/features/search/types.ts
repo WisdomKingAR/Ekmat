@@ -23,6 +23,7 @@ export interface Narrowing {
 
 export interface SearchRequest {
   query: string;
+  previousQuery?: string | null;
   uiLang: UiLang;
   profile: Profile;
   narrowing: Narrowing[];
@@ -68,4 +69,5 @@ export interface SearchData {
   stats: { candidates: number; latencyMs: number };
   groups: AnswerGroup[];
   question: NarrowingQuestion | null;
+  contextQuery?: string | null;
 }

@@ -2,7 +2,7 @@
 
 **Live demo: https://ekmat-lyart.vercel.app**
 
-A farmer asks a crop question in Marathi, Hindi or English. Ekmat finds the closest past Kisan Call
+A farmer asks a crop question in Marathi, Hindi or English, in a chat. Ekmat finds the closest past Kisan Call
 Centre answer and shows it unchanged, with its year, district and how many answers agree. When
 nothing is close enough, or the question is not about a crop problem, it says so.
 
@@ -22,6 +22,11 @@ thrips on onion, with the dose set in bold.
    that agree, keep different doses apart and refuse prices, schemes, loans and insurance.
 3. The stored answer is shown first, with up to three others behind a button.
 
+**Chat and follow ups** ([/chat](https://ekmat-lyart.vercel.app/chat)): a short follow up such as "how much?" borrows the earlier
+question, and a new short problem such as "weed control" borrows only its crop. Plain rules join the
+two texts and Param 2 embeds the result. Replies are stored answers or fixed sentences written by the
+team. Follow ups are not part of the measured results.
+
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
 ## Results
@@ -39,7 +44,8 @@ Model: **Param 2 Embedding** (event API). All calls go through `backend/app/core
 1. Offline index build: stored question texts, sent as documents.
 2. Offline index build: stored answer texts, sent as documents.
 3. Run time: the farmer's question, sent as a query with a retrieval instruction, once per search.
-   A reply to a narrowing question is a new search, so it sends the question again.
+   A reply to a narrowing question is a new search, so it sends the question again. In a chat
+   follow up the text sent is the earlier question (or its crop) joined with the new one.
 4. Offline, once: the four example questions (`scripts/cache_examples.py`). Their saved vectors are
    reused at run time, so those buttons make no call.
 5. Offline evaluation and labelling: test and tune questions (`scripts/evaluate.py`,

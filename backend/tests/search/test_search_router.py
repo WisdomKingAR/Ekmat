@@ -50,7 +50,7 @@ def test_search_envelope_and_camel_case(build_index):
     assert body["success"] is True and body["message"] == "OK"
     data = body["data"]
     assert set(data) == {"queryId", "status", "confidence", "profileApplied", "profileRelaxed", "stats",
-                         "groups", "question"}
+                         "groups", "question", "contextQuery"}
     assert data["status"] == "answered"
     assert set(data["stats"]) == {"candidates", "latencyMs"}
     assert set(data["profileApplied"]) == {"districtId", "cropId", "season"}

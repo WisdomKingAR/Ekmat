@@ -19,7 +19,7 @@ export function Home({ dark }: HomeProps) {
   function goToSearch(text: string) {
     const trimmed = text.trim();
     if (!trimmed) return;
-    navigate(`/search#q=${encodeURIComponent(trimmed)}`);
+    navigate(`/chat#q=${encodeURIComponent(trimmed)}`);
   }
 
   return (

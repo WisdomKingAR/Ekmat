@@ -18,6 +18,7 @@ from app.corpus.store import Corpus
 from app.features.search import grouping, narrowing
 from app.features.search.crops import named_crops
 from app.features.search.decision import confidence_level
+from app.features.search.followup import with_context
 from app.features.search.schemas import (Confidence, Group, Profile, Representative, SearchData,
                                          SearchRequest, Stats)
 from app.features.search.scope import out_of_scope
@@ -30,10 +31,16 @@ class SearchService:
 
     def search(self, request: SearchRequest) -> SearchData:
         started = time.perf_counter()
-        vectors = self.embedder.embed([clean(request.query)], kind="query")
+        query = clean(request.query)
+        previous = clean(request.previous_query) if request.previous_query else None
+        text = with_context(query, previous)
+        vectors = self.embedder.embed([text], kind="query")
         if vectors.ndim != 2 or len(vectors) != 1 or vectors.shape[1] < self.corpus.dim:  # top_k cuts to size
             raise UpstreamError("Embedding reply had the wrong vector size")
-        return self._rank(vectors[0], request, self.thresholds, True, started)
+        if text == query:
+            return self._rank(vectors[0], request, self.thresholds, True, started)
+        data = self._rank(vectors[0], request.model_copy(update={"query": text}), self.thresholds, True, started)
+        return data.model_copy(update={"context_query": previous})
 
     def rank(self, vector: np.ndarray, request: SearchRequest, thresholds: Thresholds | None = None,
              number_guard: bool = True, scope_rule: bool = True) -> SearchData:

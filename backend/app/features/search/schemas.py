@@ -26,6 +26,7 @@ class Narrowing(Model):
 
 class SearchRequest(Model):
     query: Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=500)]
+    previous_query: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
     ui_lang: Literal["mr", "hi", "en"] = "mr"
     profile: Profile = Field(default_factory=Profile)
     narrowing: list[Narrowing] = Field(default_factory=list, max_length=3)
@@ -87,3 +88,4 @@ class SearchData(Model):
     stats: Stats
     groups: list[Group]
     question: Question | None = None
+    context_query: str | None = None  # the earlier question used for a chat follow up

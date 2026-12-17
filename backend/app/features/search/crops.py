@@ -39,3 +39,14 @@ _PATTERNS = [(re.compile(words, re.IGNORECASE), names) for words, names in _CROP
 def named_crops(query: str) -> tuple[str, ...]:
     """Data crop name prefixes for every crop the question names. Empty if none."""
     return tuple(name for pattern, names in _PATTERNS if pattern.search(query) for name in names)
+
+
+def crop_word(query: str) -> str | None:
+    """The word in the question that named the first crop found, as the farmer typed it."""
+    for pattern, _ in _PATTERNS:
+        found = pattern.search(query)
+        if found:
+            start = query.rfind(" ", 0, found.start()) + 1
+            end = query.find(" ", found.end())
+            return query[start: end if end >= 0 else len(query)]
+    return None

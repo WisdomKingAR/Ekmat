@@ -4,6 +4,7 @@ import { LangProvider } from "./i18n/useLang";
 import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { Search } from "./pages/Search";
+import { Chat } from "./features/chat/Chat";
 import { Evaluation } from "./pages/Evaluation";
 import { About } from "./features/about/About";
 import { NotFound } from "./pages/NotFound";
@@ -19,6 +20,7 @@ function AppShell({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () =>
         <Routes>
           <Route path="/" element={<Home dark={dark} />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/chat" element={<Chat />} />
           <Route path="/evaluation" element={<Evaluation />} />
           <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />

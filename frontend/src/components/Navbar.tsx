@@ -2,6 +2,7 @@ import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, Wheat, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { UI } from "../i18n/names";
 import { getStrings } from "../i18n/strings";
 import { useLang, type Lang } from "../i18n/useLang";
 
@@ -88,6 +89,9 @@ export function Navbar({ dark, onToggleTheme, isHome }: NavbarProps) {
             <NavLink to="/" end className={linkClass}>
               {s.nav.home}
             </NavLink>
+            <NavLink to="/chat" className={linkClass}>
+              {UI[lang].chat}
+            </NavLink>
             <NavLink to="/evaluation" className={linkClass}>
               {s.nav.evaluation}
             </NavLink>
@@ -124,6 +128,9 @@ export function Navbar({ dark, onToggleTheme, isHome }: NavbarProps) {
         >
           <NavLink to="/" end className={linkClass} onClick={() => setMenuOpen(false)}>
             {s.nav.home}
+          </NavLink>
+          <NavLink to="/chat" className={linkClass} onClick={() => setMenuOpen(false)}>
+            {UI[lang].chat}
           </NavLink>
           <NavLink to="/evaluation" className={linkClass} onClick={() => setMenuOpen(false)}>
             {s.nav.evaluation}

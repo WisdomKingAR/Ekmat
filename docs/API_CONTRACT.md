@@ -26,10 +26,12 @@ data: { districts: [{id, name}], crops: [{id, nameEn}], seasons: string[], query
 
 ## POST /search
 ```json
-{ "query": "2 to 500 characters", "uiLang": "mr",
+{ "query": "2 to 500 characters", "previousQuery": null, "uiLang": "mr",
   "profile": { "districtId": null, "cropId": null, "season": null },
   "narrowing": [ { "attribute": "cropId", "value": "ONION" } ] }
 ```
+`previousQuery`: optional, the chat's earlier question. A short query naming no crop borrows from it;
+the reply then has `contextQuery` set to it.
 `uiLang`: mr, hi, en. `narrowing`: at most 3; attribute is cropId, season or queryType.
 
 ```text

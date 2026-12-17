@@ -1,7 +1,7 @@
 // Layout only: the advisor's words are never changed. Stray bullets and spacing are tidied,
 // and quantities are set in bold so a dose is easy to find.
 const NUM = "[0-9०-९]+(?:[.,][0-9०-९]+)?";
-const UNIT = "(?:ग्रॅम|ग्रॉम|ग्राम|किलो|मिली|मिलि|लिटर|लीटर|टक्के|gm|gram|kg|ml|litre|liter|lit)";
+const UNIT = "(?:ग्रॅम|ग्रॉम|ग्राम|किलो|मि\\.?लि\\.?|मिली|मिलि|लिटर|लीटर|टक्के|gm|gram|kg|ml|litre|liter|lit)";
 const QUANTITY = new RegExp(`(${NUM}\\s*${UNIT}(?:\\s*/\\s*${NUM}\\s*${UNIT})?)`, "gi");
 
 function lines(text: string): string[] {
