@@ -7,10 +7,12 @@ interface ExpandableTextProps {
   textLang?: string;
   className?: string;
   children?: ReactNode;
+  /** Show only two lines until asked. */
+  short?: boolean;
 }
 
 /** Plain text exactly as received. Long text is clamped, always with a visible show more button. */
-export function ExpandableText({ text, textLang, className = "", children }: ExpandableTextProps) {
+export function ExpandableText({ text, textLang, className = "", children, short }: ExpandableTextProps) {
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,7 +35,7 @@ export function ExpandableText({ text, textLang, className = "", children }: Exp
       <div
         ref={ref}
         lang={textLang}
-        className={`break-words ${children ? "" : "whitespace-pre-wrap"} ${expanded ? "" : "line-clamp-6"} ${className}`}
+        className={`break-words ${children ? "" : "whitespace-pre-wrap"} ${expanded ? "" : short ? "line-clamp-2" : "line-clamp-6"} ${className}`}
       >
         {children ?? text}
       </div>

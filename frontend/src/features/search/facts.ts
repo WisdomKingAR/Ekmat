@@ -48,6 +48,7 @@ const NAMES: [RegExp, string][] = [
   [/imidacloprid|इमिडाक्लोप्रि?ड/i, "Imidacloprid"],
   [/thiamethoxam|थायो?(?:मि|मे)थो?[क्झसॉ]*[ाोॉ]?म/i, "Thiamethoxam"],
   [/acephate|[अए]सि?फेट/i, "Acephate"],
+  [/monocrotophos|मोनो ?क्रो(?:टो)?फ[ोाॉ]स/i, "Monocrotophos"],
   [/fipronil|फि?प्रो?निल/i, "Fipronil"],
   [/chlorantraniliprole|क्लोरो?[अॅ]*ँ?ट्र[ाॅ]*निलि?प्रोल/i, "Chlorantraniliprole"],
   [/cyhalothrin|सायहॅ?लो?थ्रीन|सायलोथ्री?न/i, "Lambda cyhalothrin"],
@@ -88,6 +89,44 @@ const NAMES: [RegExp, string][] = [
   [/\bDAP\b|डीएपी|डी\.ए\.पी/i, "DAP"],
 ];
 
+// Shop names advisors use, with what the pack holds. साफ also means "clean", so it needs a dose or
+// its chemical beside it.
+const BRANDS: [RegExp, string][] = [
+  [/(?<![ऀ-ॿ])साफ(?=\s*[(\-]?\s*(?:[0-9०-९]|कार्बे|(?:हे\s+)?बुरशी))|(?<=(?:ग्रॅम|ग्राम)\s)साफ(?![ऀ-ॿ])|\bsaaf\b/i, "Carbendazim + Mancozeb"],
+  [/कोराजन|कोरेजन|\bcoragen\b/i, "Chlorantraniliprole"],
+  [/प्रोक्लेम|\bproclaim\b/i, "Emamectin benzoate"],
+  [/अ[ॅ]?क्टारा|अ[ॅ]?क्टरा|एक्टारा|ऍक्टारा|\bactara\b/i, "Thiamethoxam"],
+  [/अलीका|अलिका|\balika\b/i, "Thiamethoxam + Lambda cyhalothrin"],
+  [/कॉन्फिडोर|कोन्फिडोर|कॉन्फीडर|\bconfidor\b/i, "Imidacloprid"],
+  [/ब्ल[्यू]+ ?कॉपर|ब्लू कोपर|blue copper/i, "Copper oxychloride"],
+  [/रिडोमिल|\bridomil\b/i, "Metalaxyl + Mancozeb"],
+  [/(?<![A-Za-z])M[ -]?45(?![0-9])|एम[ -]?४५|एम[ -]?45/i, "Mancozeb"],
+  [/(?<![ऀ-ॿ])रोगर(?![ऀ-ॿ])/, "Dimethoate"],
+  [/परस्युट|\bpursuit\b/i, "Imazethapyr"],
+  [/टरगा|\btarga\b/i, "Quizalofop ethyl"],
+  [/सेन्कोर|सेंकोर|मेट्रीब्युझीन|metribuzin|\bsencor\b/i, "Metribuzin"],
+  [/अलग्रिप|\balgrip\b|मेटसल्फ्युरॉन/i, "Metsulfuron methyl"],
+  [/2 ?, ?4 ?-? ?(?:डी|D\b)|२ ?, ?४ ?-? ?डी/i, "2,4-D"],
+  [/सल्फर|\bsulphur\b|\bsulfur\b|गंधक/i, "Sulphur"],
+];
+
+export interface Named {
+  /** Name as printed on the pack. */
+  name: string;
+  /** The advisor's word when it is in Devanagari and differs, so it can be found in the answer. */
+  word: string;
+}
+
+function chemicals(text: string): Named[] {
+  const all: Named[] = [];
+  for (const [rx, name] of [...BRANDS, ...NAMES]) {
+    const found = rx.exec(text)?.[0].trim() ?? "";
+    if (found && !all.some((n) => n.name === name)) all.push({ name, word: /[ऀ-ॿ]/.test(found) ? found : "" });
+  }
+  // "Mancozeb" adds nothing beside "Carbendazim + Mancozeb"
+  return all.filter((n) => !all.some((other) => other !== n && other.name.split(" + ").includes(n.name)));
+}
+
 const UNITS: [RegExp, Record<Lang, string>][] = [
   [/^(?:ग्रॅम|ग्रॉम|ग्राम|gm|gram|g)$/i, { mr: "ग्रॅम", hi: "ग्राम", en: "g" }],
   [/^(?:मिली|मिलि|मि\.?लि\.?|ml)$/i, { mr: "मिली", hi: "मिली", en: "ml" }],
@@ -103,8 +142,8 @@ const AMOUNT = new RegExp(`(${NUM})\\s*(${UNIT})(?:\\s*(?:/|प्रति|प�
 const ascii = (s: string) => s.replace(/[०-९]/g, (d) => String("०१२३४५६७८९".indexOf(d)));
 const unit = (raw: string, lang: Lang) => UNITS.find(([rx]) => rx.test(raw))?.[1][lang] ?? raw;
 
-export function keyFacts(text: string, lang: Lang): { names: string[]; amounts: string[] } {
-  const names = NAMES.filter(([rx]) => rx.test(text)).map(([, name]) => name);
+export function keyFacts(text: string, lang: Lang): { names: Named[]; amounts: string[] } {
+  const names = chemicals(text);
   const amounts: string[] = [];
   for (const [, n, u, per, area] of text.matchAll(AMOUNT)) {
     if (!area && /^(?:लिटर|लीटर|lit|litre|liter)$/i.test(u)) continue; // water alone is not a dose

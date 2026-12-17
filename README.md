@@ -30,15 +30,24 @@ question, and a new short problem such as "weed control" borrows only its crop. 
 two texts and Param 2 embeds the result. Replies are stored answers or fixed sentences written by the
 team. Follow ups are not part of the measured results.
 
-**Pesticide warnings.** Some old answers name pesticides that India now bans or restricts. Such a card
-carries a warning, and for a banned one the dose is not highlighted. The list is from CIB&RC,
-[updated 31 October 2026](https://ppqs.gov.in/divisions/cib-rc/registered-products). By name matching,
-about 300 of the 50,000 stored answers mention a banned one and about 200 more a restricted one. The
-matching can miss spellings, so no warning does not mean safe.
+**Pesticide warnings.** Some old answers name pesticides that India now bans or restricts. The card
+names the chemical as the advisor wrote it, marks that word in the answer, and for a ban says "do not
+use" in Marathi, Hindi and English at once. Where use is banned (everywhere, on that crop, or in that
+formulation) the dose is not pulled out and the answer cannot be shared. Status comes from the CIB&RC
+list of banned and restricted pesticides updated 31 October 2026 (ppqs.gov.in). By name matching,
+about 300 of the 50,000 stored answers mention a banned one. Matching can miss spellings, so no
+warning does not mean safe.
 
-**Reading help.** The chat's own words follow the language you type in. Each answer card tidies
-greetings and stray dates (the original is one tap away) and lists chemical names and amounts found
-by plain pattern matching. Those key facts are not measured and can miss things, so read the answer.
+**Spraying safety.** Cards about a pesticide carry short precautions from the Plant Protection
+Directorate's safe use page (ppqs.gov.in) and the 24 hour Poisons Information Centre number at AIIMS,
+1800 116 117.
+
+**Reading help.** The chat's own words follow the language you type in. Each answer card shows the crop
+and problem, tidies greetings and stray dates (the original is one tap away) and lists chemical names,
+amounts and method found by plain pattern matching. For Hindi and English readers the Marathi text
+then starts folded to two lines, never when there is a warning. These facts are not measured, can
+miss things, and about half the answers have a chemical the matching can name, so read the answer.
+All warning and label text is fixed and typed by the team. Nothing is translated or generated.
 
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
