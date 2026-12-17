@@ -96,8 +96,9 @@ flowchart TB
     index --> search
     decide -->|yes| none
     decide -->|no| group
-    group -->|unsure| which
+    group -->|vague| which
     group -->|clear| card
+    which -->|"farmer picks"| ask
     counts --> alert
     alert -->|"tap a problem"| ask
 ```
