@@ -2,6 +2,8 @@
 
 **Live demo: https://ekmat-lyart.vercel.app**
 
+<img src="docs/screenshot.jpg" alt="Ekmat chat on a phone: a question about fungus on soybean and the stored answer with chemical, amount and method" width="300">
+
 A farmer asks a crop question in Marathi, Hindi or English, in a chat. Ekmat finds the closest past Kisan Call
 Centre answer and shows it unchanged, with its year, district and how many answers agree. When
 nothing is close enough, or the question is not about a crop problem, it says so.
@@ -123,6 +125,10 @@ removed. Otherwise answers are unchanged. Run that script again after rebuilding
 - The crop rule knows about 25 crops, matched by name.
 - Romanised Hindi or Marathi is treated as English.
 - One farmer interview informed the design.
+
+## Licence
+
+The code is under the MIT licence ([LICENSE](LICENSE)). The data keeps its own terms, above.
 
 ## Credits
 
