@@ -70,3 +70,15 @@ def test_a_stalled_query_is_retried_once():
     config = Settings(_env_file=None, event_api_url="https://example.test/v1/embeddings", event_api_key="test-key")
     Param2Client(config, transport=httpx.MockTransport(handle)).embed(["a"], "query")
     assert len(calls) == 2
+
+
+def test_saved_example_needs_no_call(tmp_path):
+    np.savez(tmp_path / "example_vectors.npz", texts=np.array(["ex"]), vectors=np.array([[1.0, 0.0]], np.float32),
+             instruction=np.array(QUERY_INSTRUCTION))
+    seen = []
+    api = client(items((0, [0, 1])), seen, data_dir=tmp_path)
+    np.testing.assert_allclose(api.embed(["ex"], "query"), [[1, 0]])
+    assert seen == []
+    api.embed(["other"], "query")
+    api.embed(["ex"], "document")
+    assert len(seen) == 2

@@ -9,7 +9,7 @@ from app.features.search.service import SearchService
 
 
 @pytest.mark.parametrize("query", [
-    "How do I get a Kisan Credit Card?", "what is today's mandi price", "पीक विमा कसा काढायचा",
+    "How do I get a Kisan Credit Card?", "what is today's mandi price", "पीक विमा कसा काढायचा", "पीक विम्यासाठी अर्ज कसा करावा?", "फसल बीमे का पैसा",
     "ठिबकसाठी अनुदान किती", "पीएम किसान का हप्ता नहीं आया", "तूर बाजारभाव काय आहे", "सोलर पंप योजना",
 ])
 def test_out_of_scope(query):

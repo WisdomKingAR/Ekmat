@@ -5,6 +5,7 @@ list, 2048 normalised values per text, and the "instruction" field is honoured.
 The model card says documents get no instruction.
 """
 
+from pathlib import Path
 from typing import Literal, Protocol
 
 import httpx
@@ -18,6 +19,7 @@ MODEL_NAME = "Param2-Embedding-1.4B"
 API_MODEL = "param2-embedding"
 Kind = Literal["query", "document"]
 QUERY_TIMEOUTS_S = (5.0, 9.0)
+SAVED_QUERIES_FILE = "example_vectors.npz"
 
 
 class Embedder(Protocol):
@@ -42,10 +44,21 @@ def validate_vectors(vectors, expected_rows: int) -> np.ndarray:
     return array / norms
 
 
+def _load_saved(path: Path) -> dict[str, np.ndarray]:
+    """Query vectors of the example questions. Ignored if the instruction has changed since."""
+    if not path.exists():
+        return {}
+    with np.load(path, allow_pickle=False) as data:
+        if str(data["instruction"]) != QUERY_INSTRUCTION:
+            return {}
+        return {str(t): v for t, v in zip(data["texts"], data["vectors"])}
+
+
 class Param2Client:
     def __init__(self, settings: Settings, transport: httpx.BaseTransport | None = None):
         self.settings = settings
         self._http = httpx.Client(timeout=settings.upstream_timeout_s, transport=transport)
+        self._saved = _load_saved(settings.data_dir / SAVED_QUERIES_FILE)
 
     def build_request(self, texts: list[str], kind: Kind) -> dict:
         """Keyword arguments for httpx.Client.post."""
@@ -77,6 +90,8 @@ class Param2Client:
     def embed(self, texts: list[str], kind: Kind) -> np.ndarray:
         if not texts:
             raise ValueError("embed needs at least one text")
+        if kind == "query" and len(texts) == 1 and texts[0] in self._saved:
+            return self._saved[texts[0]][None, :].copy()  # Param 2 output saved earlier, no call
         size = self.settings.embed_batch_size
         parts = []
         for start in range(0, len(texts), size):
