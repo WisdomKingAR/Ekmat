@@ -63,6 +63,7 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
               {UI[lang].amounts}: <strong>{facts.amounts.join(", ")}</strong>
             </p>
           )}
+          {facts.names.some((n) => n.startsWith("NPK")) && <p className="text-xs">{UI[lang].npk}</p>}
           <p className="text-xs text-[var(--text-muted)]">{UI[lang].check}</p>
         </div>
       )}

@@ -19,7 +19,7 @@ from app.features.search import grouping, narrowing
 from app.features.search.crops import named_crops
 from app.features.search.decision import confidence_level
 from app.features.search.followup import with_context
-from app.features.search.problems import matching
+from app.features.search.problems import matching, tags
 from app.features.search.schemas import (Confidence, Group, Profile, Representative, SearchData,
                                          SearchRequest, Stats)
 from app.features.search.scope import out_of_scope
@@ -29,6 +29,7 @@ class SearchService:
     def __init__(self, corpus: Corpus, embedder: Embedder, settings: Settings,
                  thresholds: Thresholds | None):
         self.corpus, self.embedder, self.settings, self.thresholds = corpus, embedder, settings, thresholds
+        self._tags = np.array([tags(f"{r.question}\n{r.answer}") for r in corpus.rows], dtype=np.int64)
 
     def search(self, request: SearchRequest) -> SearchData:
         started = time.perf_counter()
@@ -69,9 +70,10 @@ class SearchService:
             else:
                 crops = ()
 
-        fitting = matching(request.query, [f"{corpus.rows[p].question}\n{corpus.rows[p].answer}" for p in positions])
+        fitting = matching(request.query, self._tags)
         if fitting is not None:  # nothing fitting means no answer, never an answer to another problem
-            positions = np.asarray([positions[i] for i in fitting], dtype=int)
+            positions = np.asarray(positions, dtype=int)
+            positions = positions[fitting[positions]]
 
         hits = corpus.top_k(vector, positions, settings.top_k)
         score = hits[0][1] if hits else 0.0

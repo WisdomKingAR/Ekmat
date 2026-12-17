@@ -6,6 +6,8 @@ is not given an insect or weed answer, and so on.
 
 import re
 
+import numpy as np
+
 _NAMED = {
     "thrips": r"thrip|थ्रिप्स|फुलकिड",
     "aphid": r"aphid|मावा|माहू",
@@ -33,17 +35,23 @@ _NAMED_RX = {k: re.compile(v, re.IGNORECASE) for k, v in _NAMED.items()}
 _KIND_RX = {k: re.compile(v, re.IGNORECASE) for k, v in _KINDS.items()}
 
 
-def matching(query: str, texts: list[str]) -> list[int] | None:
-    """Indexes of the texts (stored question plus answer) that fit the query's problem.
+_ALL = [*_NAMED_RX.values(), *_KIND_RX.values()]
+_KIND_BIT = {name: 1 << (len(_NAMED_RX) + i) for i, name in enumerate(_KIND_RX)}
+_ANY_KIND = sum(_KIND_BIT.values())
 
-    None means the query names no problem, so nothing should be filtered.
-    """
-    named = [rx for rx in _NAMED_RX.values() if rx.search(query)]
+
+def tags(text: str) -> int:
+    """Which problems a stored question plus answer mentions, as bits. Worked out once per row."""
+    return sum(1 << i for i, rx in enumerate(_ALL) if rx.search(text))
+
+
+def matching(query: str, row_tags: np.ndarray) -> np.ndarray | None:
+    """Mask of the rows that fit the query's problem. None means nothing should be filtered."""
+    named = sum(1 << i for i, rx in enumerate(_NAMED_RX.values()) if rx.search(query))
     if named:
-        return [i for i, t in enumerate(texts) if any(rx.search(t) for rx in named)]
-    kinds = {k for k, rx in _KIND_RX.items() if rx.search(query)}
+        return (row_tags & named) != 0
+    kinds = [k for k, rx in _KIND_RX.items() if rx.search(query)]
     if len(kinds) != 1:
         return None
-    wanted = _KIND_RX[kinds.pop()]
-    others = [rx for rx in _KIND_RX.values() if rx is not wanted]
-    return [i for i, t in enumerate(texts) if wanted.search(t) or not any(rx.search(t) for rx in others)]
+    wanted = _KIND_BIT[kinds[0]]
+    return ((row_tags & wanted) != 0) | ((row_tags & (_ANY_KIND ^ wanted)) == 0)

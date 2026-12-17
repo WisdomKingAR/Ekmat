@@ -4,9 +4,23 @@ export type Lang = "mr" | "hi" | "en";
 const DIGIT = "[0-9०-९]";
 const NUM = `${DIGIT}+(?:[.]${DIGIT}+)?(?:\\s*(?:ते|से|to)\\s*${DIGIT}+(?:[.]${DIGIT}+)?)?`;
 
+// Fertiliser grades printed on packs. Advisors type them with spaces ("19 19 19"), which reads like stray numbers.
+const ZERO = "(?:00|००|0|०)";
+const GRADES = [
+  "19 19 19", "12 61 00", "00 52 34", "13 00 45", "00 00 50", "10 26 26", "12 32 16", "18 46 00", "20 20 00",
+].map((grade) => {
+  const parts = grade.split(" ").map((n) =>
+    n === "00" ? ZERO : `(?:${n}|${n.replace(/[0-9]/g, (d) => "०१२३४५६७८९"[Number(d)])})`,
+  );
+  const rx = new RegExp(`(?<![0-9०-९])(?:NPK[\\s:\\-]*)?${parts.join("[\\s:.\\-]+")}(?![0-9०-९])`, "gi");
+  return { rx, label: `NPK ${grade.replace(/ /g, ":")}` };
+});
+
+const labelGrades = (text: string) => GRADES.reduce((out, { rx, label }) => out.replace(rx, label), text);
+
 /** Removes greetings, sign offs, date stamps and masked contacts. Advice words are not touched. */
 export function tidy(text: string): string {
-  return text
+  return labelGrades(text)
     .split("\n")
     .map((line) =>
       line
@@ -58,10 +72,15 @@ const NAMES: [RegExp, string][] = [
   [/streptocycline|स्ट्रेप्टोसायक्लीन/i, "Streptocycline"],
   [/neem|azadirachtin|निंबोळी/i, "Neem extract"],
   [/humic|ह्यु?ूमि?िक/i, "Humic acid"],
-  [/(?<![0-9०-९])(?:19|१९)[\s:]*(?:19|१९)[\s:]*(?:19|१९)(?![0-9०-९])/, "NPK 19:19:19"],
-  [/(?<![0-9०-९])(?:12|१२)[\s:]*(?:61|६१)[\s:]*(?:00|००)/, "NPK 12:61:00"],
-  [/(?<![0-9०-९])(?:00|००|0|०)[\s:]*(?:52|५२)[\s:]*(?:34|३४)/, "NPK 00:52:34"],
-  [/(?<![0-9०-९])(?:13|१३)[\s:]*(?:00|००|0|०)[\s:]*(?:45|४५)/, "NPK 13:00:45"],
+  [/NPK 19:19:19/, "NPK 19:19:19"],
+  [/NPK 12:61:00/, "NPK 12:61:00"],
+  [/NPK 00:52:34/, "NPK 00:52:34"],
+  [/NPK 13:00:45/, "NPK 13:00:45"],
+  [/NPK 00:00:50/, "NPK 00:00:50"],
+  [/NPK 10:26:26/, "NPK 10:26:26"],
+  [/NPK 12:32:16/, "NPK 12:32:16"],
+  [/NPK 18:46:00/, "NPK 18:46:00"],
+  [/NPK 20:20:00/, "NPK 20:20:00"],
   [/\burea\b|युरिया|यूरिया/i, "Urea"],
   [/\bDAP\b|डीएपी|डी\.ए\.पी/i, "DAP"],
 ];
