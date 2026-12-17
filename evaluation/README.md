@@ -11,23 +11,27 @@ questions (6 each in Marathi, Hindi, English) and 14 questions Ekmat should refu
 
 | Language | n | Param 2 nearest only, first answer | Ekmat, first answer | Param 2 nearest, top 3 | Ekmat, top 3 |
 |---|---|---|---|---|---|
-| Marathi | 6 | 3 | 5 | 3 | 5 |
-| Hindi | 6 | 4 | 5 | 5 | 5 |
-| English | 6 | 5 | 6 | 6 | 6 |
-| **All** | **18** | **12** | **16** | **14** | **16** |
+| Marathi | 6 | 2 | 5 | 2 | 5 |
+| Hindi | 6 | 4 | 4 | 5 | 6 |
+| English | 6 | 5 | 6 | 5 | 6 |
+| **All** | **18** | **11** | **15** | **12** | **17** |
 
 Out of scope questions refused: **14 of 14** with the keyword rule, **5 of 14** without it.
 
 ## Read these numbers with care
 
-- 1 of Ekmat's 16 correct first answers appears only after a narrowing question is answered or skipped.
-- The problem matching rule was added after seeing wrong answers. It lifted the first answer from
-  15 to 16 and lowered top 3 from 17 to 16. Grouping was required to stay on during tuning.
+- 2 of Ekmat's 15 correct first answers appear only after a narrowing question is answered or skipped.
+- The problem matching rule was added after seeing wrong answers. Grouping was required to stay on
+  during tuning.
+- The index was grown from 30,000 to 50,000 rows. On these test questions the first answer went from
+  16 to 15 of 18 and top 3 from 16 to 17. We kept the larger index because over all 36 farming
+  questions, tune half included, it did better (33 against 30 first answers). The tune half set the
+  thresholds, so that comparison is not independent evidence.
 - The set is small. One question moves a language by 17 points.
 - "Correct" means same crop and same problem. The labeller has no farming training, so this does
   not show that the advice is agronomically right.
-- Only answers found by Param 2 were put on the labelling page. A good answer outside that list
-  counts as wrong.
+- Only answers found by Param 2 were put on the labelling page (two rounds, one for each index size).
+  A good answer outside that list counts as wrong.
 - Keyword search (BM25) is shown in `outputs.csv` but **not scored**, because its answers were never
   labelled. Scoring them as wrong would be unfair.
 - The crop rule and the refusal rule were written after their author had seen questions like the

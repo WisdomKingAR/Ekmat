@@ -109,7 +109,7 @@ const mr = {
     heading: "माहिती",
     kccTitle: "Kisan Call Centre डेटा",
     kccBody:
-      "Open Government Data Platform India (data.gov.in) वरून. महाराष्ट्र, 2023 ते मार्च 2026. 30,000 ओळी अनुक्रमित.",
+      "Open Government Data Platform India (data.gov.in) वरून. महाराष्ट्र, 2023 ते मार्च 2026. 50,000 ओळी अनुक्रमित.",
     licence: "परवाना",
     copyLicence: "परवान्याचे नाव कॉपी करा",
     copied: "कॉपी केले!",
@@ -239,7 +239,7 @@ const hi: typeof mr = {
     heading: "जानकारी",
     kccTitle: "Kisan Call Centre डेटा",
     kccBody:
-      "Open Government Data Platform India (data.gov.in) से। महाराष्ट्र, 2023 से मार्च 2026। 30,000 पंक्तियाँ अनुक्रमित।",
+      "Open Government Data Platform India (data.gov.in) से। महाराष्ट्र, 2023 से मार्च 2026। 50,000 पंक्तियाँ अनुक्रमित।",
     licence: "लाइसेंस",
     copyLicence: "लाइसेंस का नाम कॉपी करें",
     copied: "कॉपी हो गया!",
@@ -369,7 +369,7 @@ const en: typeof mr = {
     heading: "About",
     kccTitle: "Kisan Call Centre data",
     kccBody:
-      "From the Open Government Data Platform India (data.gov.in). Maharashtra, 2023 to March 2026. 30,000 rows indexed.",
+      "From the Open Government Data Platform India (data.gov.in). Maharashtra, 2023 to March 2026. 50,000 rows indexed.",
     licence: "Released under",
     copyLicence: "Copy the licence name",
     copied: "Copied!",
