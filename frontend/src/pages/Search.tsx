@@ -77,7 +77,7 @@ export function Search() {
 
   function renderResult(data: SearchData) {
     if (data.status === "no_match") {
-      return <EmptyState onRetry={() => inputRef.current?.focus()} />;
+      return <EmptyState query={submitted} onRetry={() => inputRef.current?.focus()} />;
     }
 
     if (

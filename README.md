@@ -21,6 +21,7 @@ thrips on onion, with the dose set in bold.
 2. It is compared with 50,000 stored questions. Plain rules keep it to the named crop, group answers
    that agree, keep the same kind of problem (a disease question gets no insect spray), keep different doses apart and refuse prices, schemes, loans and insurance.
 3. The stored answer is shown first, with up to three others behind a button.
+4. Price and scheme questions get no answer, only fixed text with links to official government sites.
 
 **Chat and follow ups** ([/chat](https://ekmat-lyart.vercel.app/chat)): a short follow up such as "how much?" borrows the earlier
 question, and a new short problem such as "weed control" borrows only its crop. Plain rules join the

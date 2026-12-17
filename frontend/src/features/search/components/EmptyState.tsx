@@ -1,12 +1,14 @@
 import { RotateCcw } from "lucide-react";
 import { getStrings } from "../../../i18n/strings";
 import { useLang } from "../../../i18n/useLang";
+import { OfficialLinks } from "./OfficialLinks";
 
 interface EmptyStateProps {
+  query: string;
   onRetry: () => void;
 }
 
-export function EmptyState({ onRetry }: EmptyStateProps) {
+export function EmptyState({ query, onRetry }: EmptyStateProps) {
   const { lang } = useLang();
   const s = getStrings(lang);
 
@@ -42,6 +44,10 @@ export function EmptyState({ onRetry }: EmptyStateProps) {
         <p lang={lang} className="text-sm text-[var(--text-muted)]">
           {s.noResults.scope}
         </p>
+
+        <div className="flex justify-center">
+          <OfficialLinks query={query} />
+        </div>
 
         <div className="pt-2">
           <button

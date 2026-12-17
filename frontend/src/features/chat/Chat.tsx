@@ -11,6 +11,7 @@ import { typedLang } from "../search/facts";
 import { AnswerCard } from "../search/components/AnswerCard";
 import { ExampleQuestions } from "../search/components/ExampleQuestions";
 import { NarrowQuestion } from "../search/components/NarrowQuestion";
+import { OfficialLinks } from "../search/components/OfficialLinks";
 import { SearchError } from "../search/components/SearchError";
 import type { Narrowing, SearchData, SearchRequest, UiLang } from "../search/types";
 
@@ -208,6 +209,7 @@ function ReplyView({ turn, onRetry }: { turn: Turn; onRetry: (narrowing: Narrowi
           <span className="block">{s.noResults.subtext}</span>
           <span className="block text-sm text-[var(--text-muted)]">{s.noResults.scope}</span>
         </Bubble>
+        <OfficialLinks query={turn.text} />
       </div>
     );
   }
