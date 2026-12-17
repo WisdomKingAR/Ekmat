@@ -31,48 +31,24 @@ export function Home({ dark }: HomeProps) {
           "linear-gradient(105deg, #12100A 0%, #1B1A0F 42%, #293618 78%, #34441F 100%)",
       }}
     >
-      {/* Right-side farmer or wheat */}
-      {dark ? (
-        <div className="hidden md:flex absolute right-12 top-1/2 -translate-y-1/2 w-[380px] h-[380px] items-center justify-center pointer-events-none">
-          <svg viewBox="0 0 280 260" fill="none" className="w-full h-full" aria-hidden="true">
-            <defs>
-              <radialGradient id="wg" cx="55%" cy="45%" r="50%">
-                <stop offset="0%" stopColor="#E9BC55" stopOpacity="0.35" />
-                <stop offset="100%" stopColor="#0F0D08" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="280" height="260" fill="url(#wg)" />
-            <g stroke="#E9BC55" strokeWidth="2.2" strokeLinecap="round" fill="#E9BC55" fillOpacity="0.45">
-              <path d="M140 245 Q155 150 190 55" fill="none" />
-              <ellipse cx="182" cy="78" rx="6" ry="12" transform="rotate(-25 182 78)" />
-              <ellipse cx="196" cy="84" rx="6" ry="12" transform="rotate(20 196 84)" />
-              <ellipse cx="174" cy="102" rx="6" ry="12" transform="rotate(-25 174 102)" />
-              <ellipse cx="190" cy="108" rx="6" ry="12" transform="rotate(20 190 108)" />
-              <path d="M125 245 Q110 165 98 85" fill="none" />
-              <ellipse cx="92" cy="102" rx="5" ry="11" transform="rotate(-28 92 102)" />
-              <ellipse cx="106" cy="106" rx="5" ry="11" transform="rotate(18 106 106)" />
-            </g>
-          </svg>
-        </div>
-      ) : (
-        <div
-          className="hidden md:block absolute right-0 top-0 bottom-0 w-[52%] pointer-events-none"
-          style={{
-            maskImage:
-              "linear-gradient(to right, transparent 0%, black 28%, black 100%), linear-gradient(to top, transparent 0%, black 22%, black 100%)",
-            maskComposite: "intersect",
-            WebkitMaskImage:
-              "linear-gradient(to right, transparent 0%, black 28%, black 100%), linear-gradient(to top, transparent 0%, black 22%, black 100%)",
-            WebkitMaskComposite: "source-in",
-          }}
-        >
-          <img
-            src="/images/farmer.jpg"
-            alt={s.home.imageAlt}
-            className="w-full h-full object-cover object-top"
-          />
-        </div>
-      )}
+      {/* Right-side farmer, in both themes */}
+      <div
+        className="hidden md:block absolute right-0 top-0 bottom-0 w-[52%] pointer-events-none"
+        style={{
+          maskImage:
+            "linear-gradient(to right, transparent 0%, black 28%, black 100%), linear-gradient(to top, transparent 0%, black 22%, black 100%)",
+          maskComposite: "intersect",
+          WebkitMaskImage:
+            "linear-gradient(to right, transparent 0%, black 28%, black 100%), linear-gradient(to top, transparent 0%, black 22%, black 100%)",
+          WebkitMaskComposite: "source-in",
+        }}
+      >
+        <img
+          src="/images/farmer.jpg"
+          alt={s.home.imageAlt}
+          className={`w-full h-full object-cover object-top ${dark ? "brightness-90" : ""}`}
+        />
+      </div>
 
       {/* Left content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-12 pb-28">
