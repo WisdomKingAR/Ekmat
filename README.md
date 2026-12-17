@@ -63,9 +63,9 @@ All warning and label text is fixed and typed by the team. Nothing is translated
 
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
-## System architecture
+## Technical approach
 
-<img src="docs/architecture.svg" alt="Ekmat architecture: the index is built once from call records; a question goes from the browser to the API, is turned into a vector by Param 2 Embedding, matched and grouped by plain rules, and the stored answer is shown unchanged" width="100%">
+<img src="docs/technical-approach.png" alt="Technical approach: the index is built once from Kisan Call Centre records with Python, NumPy and SQLite. A question in Marathi, Hindi or English goes through FastAPI, becomes a vector with Param 2 Embedding, is searched and grouped by plain rules, and the advisor's stored answer is shown with pesticide warnings. React, TypeScript and Tailwind on Vercel, API on Render." width="100%">
 
 Every rule outside the model box is plain code. No part of the system writes text.
 
