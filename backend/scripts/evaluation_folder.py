@@ -1,6 +1,6 @@
 """Writes ../evaluation: each test query, what Ekmat returned, and what keyword search (BM25) returned.
 
-Keyword results are not scored: they were never on the labelling page, so nobody has judged them.
+The keyword results for the test questions were judged by hand, like Ekmat's, before being scored.
 """
 
 import csv
@@ -50,6 +50,17 @@ def bm25(documents: list[str], k1: float = 1.5, b: float = 0.75):
     return top
 
 
+def add_keyword_rows(path: Path, totals: Counter) -> None:
+    """Puts the keyword comparison beside the other comparisons on the accuracy page."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    rows = [r for r in report["ablations"] if not r["name"].startswith("Keyword search")]
+    for metric, keyword, ours in (("top1", "keyword1", "ekmat1"), ("top3", "keyword3", "ekmat3")):
+        rows.append({"name": "Keyword search (BM25) versus Ekmat", "metric": metric,
+                     "a": totals[keyword] / totals["n"], "b": totals[ours] / totals["n"]})
+    report["ablations"] = rows
+    path.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
 def main() -> None:
     settings = Settings(upstream_timeout_s=60, data_dir=BACKEND_DIR / "deploy" / "index")
     corpus, api = Corpus.load(settings.data_dir), Param2Client(settings)
@@ -78,6 +89,12 @@ def main() -> None:
             nearest = [corpus.rows[p].id for p, _ in corpus.top_k(vector, np.arange(len(corpus.rows)), 3)]
             row["nearest_only_correct"] = nearest[0] in correct
             row["nearest_only_top3_correct"] = bool(correct & set(nearest))
+            row["keyword_correct"] = bool(words) and words[0].id in correct
+            row["keyword_top3_correct"] = any(r.id in correct for r in words)
+            totals["keyword1"] += row["keyword_correct"]
+            totals["keyword3"] += row["keyword_top3_correct"]
+            totals[f"keyword1_{g['lang']}"] += row["keyword_correct"]
+            totals[f"keyword3_{g['lang']}"] += row["keyword_top3_correct"]
             totals["n"] += 1
             totals["ekmat1"] += row["ekmat_correct"]
             totals["ekmat3"] += row["ekmat_top3_correct"]
@@ -88,13 +105,14 @@ def main() -> None:
 
     folder = ROOT / "evaluation"
     columns = ["id", "lang", "query", "status", "ekmat_correct", "ekmat_top3_correct", "nearest_only_correct",
-               "nearest_only_top3_correct",
+               "nearest_only_top3_correct", "keyword_correct", "keyword_top3_correct",
                "ekmat_first_answer", "keyword_first_answer"]
     with (folder / "outputs.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, columns)
         writer.writeheader()
         writer.writerows(out)
     shutil.copy(BACKEND_DIR / "gold" / "gold_queries.csv", folder / "queries.csv")
+    add_keyword_rows(settings.data_dir / "evaluation.json", totals)
     shutil.copy(settings.data_dir / "evaluation.json", folder / "results.json")
     print(json.dumps(totals))
 

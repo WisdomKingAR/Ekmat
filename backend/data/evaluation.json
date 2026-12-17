@@ -105,6 +105,18 @@
       "metric": "share",
       "a": 1.0,
       "b": 0.3571
+    },
+    {
+      "name": "Keyword search (BM25) versus Ekmat",
+      "metric": "top1",
+      "a": 0.1111111111111111,
+      "b": 0.8333333333333334
+    },
+    {
+      "name": "Keyword search (BM25) versus Ekmat",
+      "metric": "top3",
+      "a": 0.2777777777777778,
+      "b": 0.9444444444444444
     }
   ],
   "failures": [

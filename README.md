@@ -45,7 +45,7 @@ Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and
 ## Results
 
 Test split, 18 farming questions. The first answer was for the right crop and problem in **15 of 18**
-(Param 2 nearest match alone: 11 of 18). A right one was in the top three in **17 of 18**. All **14**
+(Param 2 nearest match alone: 11 of 18, plain keyword search: 2 of 18). A right one was in the top three in **17 of 18**. All **14**
 out of scope questions were refused. In 2 of the 15, Ekmat first asks one narrowing question.
 The problem matching rule was added after seeing wrong answers, so this figure is likely optimistic. The set is small and was not judged by a farming expert: read
 [`evaluation/`](evaluation/README.md) before quoting these.

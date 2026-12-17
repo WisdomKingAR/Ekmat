@@ -18,6 +18,19 @@ questions (6 each in Marathi, Hindi, English) and 14 questions Ekmat should refu
 
 Out of scope questions refused: **14 of 14** with the keyword rule, **5 of 14** without it.
 
+## Against keyword search
+
+The same 18 questions, plain BM25 over the stored question and answer text.
+
+| First answer right | Marathi | Hindi | English | All 18 | Right one in top 3 |
+|---|---|---|---|---|---|
+| Keyword search (BM25) | 1 | 0 | 1 | **2** | 5 |
+| Ekmat | 5 | 4 | 6 | **15** | 17 |
+
+This is a simple keyword search, with exact words and no stemming, spelling or script handling. A
+stronger one would do better. The stored text is mostly Marathi answers and English questions, which
+is one reason Hindi questions find nothing by words.
+
 ## Read these numbers with care
 
 - 2 of Ekmat's 15 correct first answers appear only after a narrowing question is answered or skipped.
@@ -32,8 +45,8 @@ Out of scope questions refused: **14 of 14** with the keyword rule, **5 of 14** 
   not show that the advice is agronomically right.
 - Only answers found by Param 2 were put on the labelling page (two rounds, one for each index size).
   A good answer outside that list counts as wrong.
-- Keyword search (BM25) is shown in `outputs.csv` but **not scored**, because its answers were never
-  labelled. Scoring them as wrong would be unfair.
+- The keyword answers were judged in a separate, last round, by a labeller who knew they came from
+  keyword search. It was not a blind comparison.
 - The crop rule and the refusal rule were written after their author had seen questions like the
   ones tested, so their gains are likely optimistic.
 - The English questions are tidy and close to how the records are written. Marathi and Hindi
