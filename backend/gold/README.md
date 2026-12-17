@@ -1,6 +1,6 @@
 # How to fill gold_queries.csv
 
-You write this by hand. Do not let any AI write the queries or pick the correct rows.
+Correct rows are picked by a person. Say so wherever AI helped with anything else.
 Aim for about 25 queries across Marathi, Hindi and English.
 
 ## Columns
@@ -55,7 +55,8 @@ then the one that answers more.
 
 Questions were collected by the team (two files in `source/`). Marathi and Hindi wordings are
 translations made with AI help (`build_gold.py`). Answers are labelled by hand on the page made by
-`scripts/label_page.py`.
+`scripts/label_page.py`, by a team member without farming training, who judged whether an answer
+is for the same crop and the same problem, not whether the advice is agronomically right.
 
 `correct_ids` can also be `NONE` (the product should refuse) or `MISSING` (a farming question that no
 shown candidate answers; it counts as a miss).
