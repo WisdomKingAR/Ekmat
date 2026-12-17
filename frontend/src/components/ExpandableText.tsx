@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 
@@ -6,13 +6,14 @@ interface ExpandableTextProps {
   text: string;
   textLang?: string;
   className?: string;
+  children?: ReactNode;
 }
 
 /** Plain text exactly as received. Long text is clamped, always with a visible show more button. */
-export function ExpandableText({ text, textLang, className = "" }: ExpandableTextProps) {
+export function ExpandableText({ text, textLang, className = "", children }: ExpandableTextProps) {
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
-  const ref = useRef<HTMLParagraphElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const { lang } = useLang();
   const s = getStrings(lang);
 
@@ -29,13 +30,13 @@ export function ExpandableText({ text, textLang, className = "" }: ExpandableTex
 
   return (
     <div>
-      <p
+      <div
         ref={ref}
         lang={textLang}
-        className={`whitespace-pre-wrap break-words ${expanded ? "" : "line-clamp-6"} ${className}`}
+        className={`break-words ${children ? "" : "whitespace-pre-wrap"} ${expanded ? "" : "line-clamp-6"} ${className}`}
       >
-        {text}
-      </p>
+        {children ?? text}
+      </div>
       {(overflows || expanded) && (
         <button
           type="button"

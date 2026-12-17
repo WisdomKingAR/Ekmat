@@ -1,0 +1,54 @@
+// Fixed, hand written display names. Ids sent to the API are unchanged; unknown names stay as they are.
+type Lang = "mr" | "hi" | "en";
+type Pair = [mr: string, hi: string];
+
+const NAMES: Record<string, Pair> = {
+  // districts
+  AHMADNAGAR: ["अहमदनगर", "अहमदनगर"], AKOLA: ["अकोला", "अकोला"], AMRAVATI: ["अमरावती", "अमरावती"],
+  AURANGABAD: ["औरंगाबाद", "औरंगाबाद"], BEED: ["बीड", "बीड"], BHANDARA: ["भंडारा", "भंडारा"],
+  BULDANA: ["बुलढाणा", "बुलढाणा"], CHANDRAPUR: ["चंद्रपूर", "चंद्रपुर"], DHULE: ["धुळे", "धुले"],
+  GADCHIROLI: ["गडचिरोली", "गढ़चिरौली"], GONDIYA: ["गोंदिया", "गोंदिया"], HINGOLI: ["हिंगोली", "हिंगोली"],
+  JALGAON: ["जळगाव", "जलगांव"], JALNA: ["जालना", "जालना"], KOLHAPUR: ["कोल्हापूर", "कोल्हापुर"],
+  LATUR: ["लातूर", "लातूर"], MUMBAI: ["मुंबई", "मुंबई"], NAGPUR: ["नागपूर", "नागपुर"],
+  NANDED: ["नांदेड", "नांदेड़"], NANDURBAR: ["नंदुरबार", "नंदुरबार"], NASIK: ["नाशिक", "नासिक"],
+  OSMANABAD: ["उस्मानाबाद", "उस्मानाबाद"], PALGHAR: ["पालघर", "पालघर"], PARBHANI: ["परभणी", "परभणी"],
+  PUNE: ["पुणे", "पुणे"], RAIGARH: ["रायगड", "रायगढ़"], RATNAGIRI: ["रत्नागिरी", "रत्नागिरी"],
+  SANGLI: ["सांगली", "सांगली"], SATARA: ["सातारा", "सातारा"], SINDHUDURG: ["सिंधुदुर्ग", "सिंधुदुर्ग"],
+  SOLAPUR: ["सोलापूर", "सोलापुर"], THANE: ["ठाणे", "ठाणे"], WARDHA: ["वर्धा", "वर्धा"],
+  WASHIM: ["वाशिम", "वाशिम"], YEVATMAL: ["यवतमाळ", "यवतमाल"],
+  // crops
+  "Cotton (Kapas)": ["कापूस", "कपास"], Cotton: ["कापूस", "कपास"], "Soybean (bhat)": ["सोयाबीन", "सोयाबीन"],
+  Onion: ["कांदा", "प्याज"], "Sugarcane (Noble Cane)": ["ऊस", "गन्ना"], Sugarcane: ["ऊस", "गन्ना"],
+  "Bengal Gram (Gram/Chick Pea/Kabuli/Chana)": ["हरभरा", "चना"], "Bengalgram/Chickpea": ["हरभरा", "चना"],
+  "Pigeon pea (red gram/arhar/tur)": ["तूर", "अरहर"], Wheat: ["गहू", "गेहूं"], "Maize (Makka)": ["मका", "मक्का"],
+  Maize: ["मका", "मक्का"], Chillies: ["मिरची", "मिर्च"], Tomato: ["टोमॅटो", "टमाटर"], Mango: ["आंबा", "आम"],
+  "Groundnut (pea nut/mung phalli)": ["भुईमूग", "मूंगफली"], Brinjal: ["वांगी", "बैंगन"], Turmeric: ["हळद", "हल्दी"],
+  "Sorghum (Jowar/Great Millet)": ["ज्वारी", "ज्वार"], "Bhindi(Okra/Ladysfinger)": ["भेंडी", "भिंडी"],
+  Pomegranate: ["डाळिंब", "अनार"], "Black Gram (urd bean)": ["उडीद", "उड़द"],
+  "Green Gram (Moong Bean/ Moong)": ["मूग", "मूंग"], "Paddy (Dhan)": ["भात", "धान"],
+  "Sesame (Gingelly/Til)/Sesamum": ["तीळ", "तिल"], Watermelon: ["कलिंगड", "तरबूज"], Banana: ["केळी", "केला"],
+  Orange: ["संत्रा", "संतरा"], Cucumber: ["काकडी", "खीरा"], Papaya: ["पपई", "पपीता"], Mosambi: ["मोसंबी", "मौसंबी"],
+  Coriander: ["कोथिंबीर", "धनिया"], Ginger: ["आले", "अदरक"], Lemon: ["लिंबू", "नींबू"], Cabbage: ["कोबी", "पत्ता गोभी"],
+  "Pearl Millet (Bajra/Bulrush Millet/Spiked Millet)": ["बाजरी", "बाजरा"], Potato: ["बटाटा", "आलू"],
+  Guava: ["पेरू", "अमरूद"], "Custard Apple": ["सीताफळ", "सीताफल"], Marigold: ["झेंडू", "गेंदा"],
+  // question types
+  "Plant Protection": ["कीड आणि रोग", "कीट और रोग"], "Fertilizer Use and Availability": ["खत वापर", "खाद का उपयोग"],
+  "Nutrient Management": ["अन्नद्रव्य (पोषण)", "पोषक तत्व"], "Weed Management": ["तण नियंत्रण", "खरपतवार"],
+  "Cultural Practices": ["लागवड पद्धत", "खेती का तरीका"], Varieties: ["वाण (जाती)", "किस्में"],
+  "Disease (Protozoan)": ["रोग", "रोग"], "Seeds and Planting Material": ["बियाणे", "बीज"], Seeds: ["बियाणे", "बीज"],
+  "Nutrient Deficiency/Excessiveness Management": ["अन्नद्रव्य कमतरता", "पोषक तत्व की कमी"],
+  "Sowing Time and Weather": ["पेरणीची वेळ", "बुवाई का समय"], "Water Management": ["पाणी व्यवस्थापन", "सिंचाई"],
+  "Insect Management": ["कीड नियंत्रण", "कीट नियंत्रण"], "Pathogenic Disease Management": ["रोग नियंत्रण", "रोग नियंत्रण"],
+};
+
+export function displayName(name: string, lang: Lang): string {
+  const pair = NAMES[name];
+  if (!pair || lang === "en") return name;
+  return pair[lang === "mr" ? 0 : 1];
+}
+
+export const UI = {
+  mr: { best: "सर्वात जवळचे उत्तर", more: (n: number) => `आणखी ${n} उत्तरे पहा`, less: "इतर उत्तरे लपवा", filter: "जिल्हा किंवा पीक निवडा" },
+  hi: { best: "सबसे मिलता जुलता उत्तर", more: (n: number) => `${n} और उत्तर देखें`, less: "बाकी उत्तर छिपाएं", filter: "जिला या फसल चुनें" },
+  en: { best: "Closest answer", more: (n: number) => `See ${n} more`, less: "Hide other answers", filter: "Choose district or crop" },
+} as const;

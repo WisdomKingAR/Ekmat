@@ -1,3 +1,4 @@
+import { UI, displayName } from "../../../i18n/names";
 import { getStrings } from "../../../i18n/strings";
 import { useLang } from "../../../i18n/useLang";
 import { useResource } from "../../../lib/useResource";
@@ -29,7 +30,11 @@ export function ProfilePickers({ profile, onChange }: ProfilePickersProps) {
   }
 
   return (
-    <div lang={lang} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <details lang={lang} open={Boolean(profile.districtId || profile.cropId) || undefined}>
+      <summary className="cursor-pointer text-sm font-bold text-[var(--text)] underline underline-offset-4">
+        {UI[lang].filter}
+      </summary>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
       <label className="min-w-0 space-y-1 text-sm font-semibold text-[var(--text)]">
         <span>{s.search.district}</span>
         <select
@@ -41,7 +46,7 @@ export function ProfilePickers({ profile, onChange }: ProfilePickersProps) {
           <option value="">{s.search.allDistricts}</option>
           {data?.districts.map((d) => (
             <option key={d.id} value={d.id}>
-              {d.name}
+              {displayName(d.name, lang)}
             </option>
           ))}
         </select>
@@ -57,11 +62,12 @@ export function ProfilePickers({ profile, onChange }: ProfilePickersProps) {
           <option value="">{s.search.allCrops}</option>
           {data?.crops.map((c) => (
             <option key={c.id} value={c.id}>
-              {c.nameEn}
+              {displayName(c.nameEn, lang)}
             </option>
           ))}
         </select>
       </label>
-    </div>
+      </div>
+    </details>
   );
 }

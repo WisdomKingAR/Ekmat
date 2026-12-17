@@ -16,6 +16,7 @@ from app.core.thresholds import Thresholds
 from app.corpus.fields import Row
 from app.corpus.store import Corpus
 from app.features.search import grouping, narrowing
+from app.features.search.crops import named_crops
 from app.features.search.decision import confidence_level
 from app.features.search.schemas import (Confidence, Group, Profile, Representative, SearchData,
                                          SearchRequest, Stats)
@@ -51,6 +52,14 @@ class SearchService:
             filters["district_id"] = None
             positions = corpus.filter(**filters)
             relaxed = True
+
+        crops = () if filters["crop_id"] else named_crops(request.query)
+        if crops:
+            same = [p for p in positions if corpus.rows[p].crop.lower().startswith(crops)]
+            if same:
+                positions = np.asarray(same)
+            else:
+                crops = ()
 
         hits = corpus.top_k(vector, positions, settings.top_k)
         score = hits[0][1] if hits else 0.0
@@ -89,12 +98,13 @@ class SearchService:
         # Stable sort: equal sizes keep creation order, which is best seed score first.
         clusters.sort(key=len, reverse=True)
         total = sum(len(c) for c in clusters)
+        clusters = clusters[:settings.max_groups]  # a farmer needs a few answers, not thirty
         groups = [self._group(n, [rows[i] for i in c], vectors[c], total) for n, c in enumerate(clusters, 1)]
 
         question = None
         if len(clusters) >= 2 and min(len(c) for c in clusters[:2]) >= settings.min_question_group:
             first, second = ([rows[i] for i in c] for c in clusters[:2])
-            question = narrowing.pick_question(first, second, narrowing.fixed_attributes(filters))
+            question = narrowing.pick_question(first, second, narrowing.fixed_attributes({**filters, "crop_id": filters["crop_id"] or (crops or None)}))
         if question is not None:
             if len(request.narrowing) >= settings.max_narrowing:
                 return result("no_match", "low")

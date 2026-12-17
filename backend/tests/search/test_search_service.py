@@ -8,7 +8,7 @@ from app.features.search.schemas import SearchRequest
 from app.features.search.service import SearchService
 from conftest import FakeEmbedder, make_row, unit
 
-QUERY = "soybean leaf spots"
+QUERY = "leaf spots"  # names no crop, see test_named_crop_hides_other_crops
 Q = unit(1)
 A = unit(0, 0, 0, 1)  # answer meaning A
 B = unit(0, 0, 0, 0, 1)  # answer meaning B
@@ -300,3 +300,11 @@ def test_wrong_vector_size_from_embedder_is_upstream_error(build_index):
     embedder.table[QUERY] = np.ones(3, dtype=np.float32) / np.sqrt(3)
     with pytest.raises(UpstreamError):
         service.search(request())
+
+
+def test_named_crop_hides_other_crops(build_index):
+    rows, answers = two_groups(crop="Cotton")  # the first four rows are not cotton
+    service, embedder = make_service(build_index, rows, answers)
+    embedder.table["cotton leaf spots"] = Q
+    data = service.search(SearchRequest(query="cotton leaf spots"))
+    assert [g.representative.crop for g in data.groups] == ["Cotton"]

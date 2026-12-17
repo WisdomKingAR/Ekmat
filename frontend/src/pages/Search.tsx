@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { UI } from "../i18n/names";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 import { AnswerCard } from "../features/search/components/AnswerCard";
@@ -26,6 +27,7 @@ export function Search() {
   const [profile, setProfile] = useState<Profile>(NO_PROFILE);
   const [narrowing, setNarrowing] = useState<Narrowing[]>([]);
   const [skipped, setSkipped] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const { state, run, retry, reset } = useSearch();
   const { lang } = useLang();
   const s = getStrings(lang);
@@ -37,6 +39,7 @@ export function Search() {
     setProfile(nextProfile);
     setNarrowing(nextNarrowing);
     setSkipped(false);
+    setShowAll(false);
     run({ query: text, uiLang: lang, profile: nextProfile, narrowing: nextNarrowing });
   }
 
@@ -45,7 +48,7 @@ export function Search() {
     setQuery(submitted);
     if (submitted.length >= 2) start(submitted, profileRef.current, []);
     else reset();
-  }, [locationKey]);
+  }, [locationKey, hash]);
 
   function submit(text: string) {
     const trimmed = text.trim();
@@ -97,8 +100,7 @@ export function Search() {
     return (
       <div className="space-y-4">
         <div lang={lang}>
-          <h1 className="text-2xl md:text-3xl font-bold text-[var(--text)]">{s.search.heading}</h1>
-          <p className="text-sm text-[var(--text-muted)]">{s.search.subtext}</p>
+          <h1 className="text-xl md:text-2xl font-bold text-[var(--text)]">{s.search.heading}</h1>
         </div>
 
         <div
@@ -121,9 +123,20 @@ export function Search() {
         )}
 
         <div className="space-y-4">
-          {data.groups.map((g, idx) => (
+          {data.groups.slice(0, showAll ? undefined : 1).map((g, idx) => (
             <AnswerCard key={`${data.queryId}-${g.groupId}`} group={g} isTop={idx === 0} />
           ))}
+          {data.groups.length > 1 && (
+            <button
+              type="button"
+              lang={lang}
+              onClick={() => setShowAll((v) => !v)}
+              aria-expanded={showAll}
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-sm font-bold text-[var(--text)] cursor-pointer"
+            >
+              {showAll ? UI[lang].less : UI[lang].more(data.groups.length - 1)}
+            </button>
+          )}
         </div>
       </div>
     );
@@ -150,7 +163,7 @@ export function Search() {
         {state.phase === "done" && renderResult(state.data)}
       </div>
 
-      <div className="w-full md:w-[24%]">
+      <div className="hidden md:block md:w-[24%]">
         <Sidebar onDifferentQuestion={handleDifferentQuestion} onSearchAgain={retry} />
       </div>
     </div>

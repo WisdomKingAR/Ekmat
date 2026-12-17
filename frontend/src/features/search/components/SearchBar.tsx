@@ -46,7 +46,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
           <button
             type="submit"
             lang={lang}
-            className="px-6 py-2.5 rounded-full bg-[var(--btn-bg)] text-[var(--btn-text)] font-bold text-sm shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
+            className="px-4 sm:px-6 py-2.5 rounded-full bg-[var(--btn-bg)] text-[var(--btn-text)] font-bold text-sm shrink-0 cursor-pointer hover:opacity-90 transition-opacity"
           >
             {s.home.button}
           </button>
