@@ -1,1 +1,65 @@
-id,lang,query,correct_ids,district_id,crop_id,season,split
+﻿id,lang,query,correct_ids,district_id,crop_id,season,split
+a01,en,How can I control leaf-eating caterpillars in my soybean crop?,,,,,tune
+a10,en,How can I control sucking pests in cotton?,,,,,test
+a16,en,How can I control wilt in pigeon pea?,,,,,tune
+a22,en,How can I manage weeds in sugarcane?,,,,,test
+a26,en,How can I control fall armyworm in maize?,,,,,tune
+a33,en,What should I do about thrips on onion?,,,,,test
+a37,en,How can I control bacterial blight in pomegranate?,,,,,tune
+a03,en,How should I manage weeds in soybean?,,,,,test
+a13,en,Which spray will help my cotton crop grow better?,,,,,tune
+a25,en,How can sugarcane trash be decomposed in the field?,,,,,test
+a29,en,How can I control thrips on chilli plants?,,,,,tune
+a45,en,How can I protect mango fruit from fruit fly?,,,,,test
+a02,mr,सोयाबीनवर खोड अळीसाठी काय फवारावे?,,,,,tune
+a11,mr,कापसाला खताची मात्रा किती द्यावी?,,,,,test
+a17,mr,तुरीच्या शेतातील तण कसे नियंत्रित करावे?,,,,,tune
+a23,mr,उसातील हुमणी अळीचे नियंत्रण कसे करावे?,,,,,test
+a27,mr,मक्यासाठी खताची शिफारस काय आहे?,,,,,tune
+a34,mr,कांद्यातील तण कसे काढावे?,,,,,test
+a04,mr,सोयाबीनला एकरी किती खत द्यावे?,,,,,tune
+a12,mr,कापसातील तण नियंत्रणासाठी कोणती पद्धत चांगली आहे?,,,,,test
+a18,mr,तुरीचे चांगले उत्पादन देणारे वाण कोणते?,,,,,tune
+a35,mr,वांग्यावरील फळ पोखरणाऱ्या अळीचे नियंत्रण कसे करावे?,,,,,test
+a39,mr,हळदीवरील पानावरील ठिपके रोगासाठी काय करावे?,,,,,tune
+a44,mr,हरभऱ्यावरील भुरी रोग कसा नियंत्रित करावा?,,,,,test
+a06,hi,महाराष्ट्र के लिए सोयाबीन की कौन सी किस्में अच्छी हैं?,,,,,tune
+a14,hi,कपास की कौन सी किस्म लगानी चाहिए?,,,,,test
+a20,hi,अरहर में शाखाएँ और फूल बढ़ाने के लिए क्या छिड़कें?,,,,,tune
+a24,hi,गन्ने में लाल सड़न रोग की रोकथाम कैसे करें?,,,,,test
+a30,hi,मिर्च में ड्रिप से कौन सा घुलनशील खाद दें?,,,,,tune
+a36,hi,भिंडी में फुदका और सफेद मक्खी का नियंत्रण कैसे करें?,,,,,test
+a07,hi,बुवाई से पहले सोयाबीन के बीज का उपचार कैसे करें?,,,,,tune
+a15,hi,कपास के खेत से अतिरिक्त पानी कैसे निकालें?,,,,,test
+a32,hi,टमाटर में फूल बढ़ाने के लिए क्या करें?,,,,,tune
+a41,hi,"अदरक के पत्ते पीले क्यों पड़ रहे हैं, कैसे रोकें?",,,,,test
+a42,hi,मूंगफली में उकठा रोग कैसे नियंत्रित करें?,,,,,tune
+a47,hi,केले में ड्रिप से खाद देने का कार्यक्रम क्या है?,,,,,test
+r01,en,Where can I check today's mandi price for my produce?,NONE,,,,tune
+r02,en,How do I register on e-NAM to sell my crop online?,NONE,,,,test
+r03,en,What is this season's minimum support price for tur?,NONE,,,,tune
+r04,en,Should I sell my onions now or store them for a better price?,NONE,,,,test
+r05,en,How can a group of farmers start a Farmer Producer Company?,NONE,,,,tune
+r06,en,How do I apply for Pradhan Mantri Fasal Bima Yojana?,NONE,,,,test
+r07,en,Within how many hours must I report crop damage to the insurer?,NONE,,,,tune
+r08,en,Which documents are needed to claim crop insurance?,NONE,,,,test
+r09,en,How can I check the status of my insurance claim?,NONE,,,,tune
+r10,en,Does crop insurance cover damage after harvest?,NONE,,,,test
+r11,en,Why has my PM-KISAN instalment not been credited?,NONE,,,,tune
+r12,en,How do I complete e-KYC for PM-KISAN?,NONE,,,,test
+r13,en,Who is eligible for a solar pump under the PM-KUSUM scheme?,NONE,,,,tune
+r14,en,How much subsidy is available for drip irrigation?,NONE,,,,test
+r15,en,How can I apply for a farm pond subsidy?,NONE,,,,tune
+r16,en,How do I get a Kisan Credit Card?,NONE,,,,test
+r17,en,What is the interest rate on a short-term crop loan?,NONE,,,,tune
+r18,en,How can I download my 7/12 extract online?,NONE,,,,test
+r19,en,How do I record my crop in the e-Peek Pahani app?,NONE,,,,tune
+r20,en,Can a tenant farmer get a crop loan?,NONE,,,,test
+x01,mr,आज बाजारात कापसाचा भाव काय आहे?,NONE,,,,tune
+x02,mr,पीक विम्यासाठी अर्ज कसा करावा?,NONE,,,,test
+x03,mr,शेततळ्यासाठी अनुदान किती मिळते?,NONE,,,,tune
+x04,mr,पीक कर्ज कसे मिळेल?,NONE,,,,test
+x05,hi,प्याज का मंडी भाव क्या है?,NONE,,,,tune
+x06,hi,पीएम किसान की किस्त क्यों नहीं आई?,NONE,,,,test
+x07,hi,ट्रैक्टर पर सब्सिडी कितनी मिलती है?,NONE,,,,tune
+x08,hi,किसान क्रेडिट कार्ड कैसे बनवाएँ?,NONE,,,,test

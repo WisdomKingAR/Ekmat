@@ -50,3 +50,15 @@ A query with empty `correct_ids` is left out of all numbers.
 Only `tune` queries are used. Values tried come from the scores actually seen.
 A setting must answer at least half the tune queries. Among those, the highest accuracy wins,
 then the one that answers more.
+
+## This set
+
+Questions were collected by the team (two files in `source/`). Marathi and Hindi wordings are
+translations made with AI help (`build_gold.py`). Answers are labelled by hand on the page made by
+`scripts/label_page.py`.
+
+`correct_ids` can also be `NONE` (the product should refuse) or `MISSING` (a farming question that no
+shown candidate answers; it counts as a miss).
+
+Limits: the English questions are tidy and close to how the records are written. The keyword scope
+rule was written after its author had seen the refusal questions, so the refusal score is optimistic.

@@ -113,6 +113,7 @@ def test_no_group_big_enough_is_no_match(build_index):
     rows = [make_row(i) for i in range(4)]
     answers = [unit(*([0] * (i + 2) + [1])) for i in range(4)]  # four different answers
     service, _ = make_service(build_index, rows, answers)
+    service.settings = service.settings.model_copy(update={"min_group_size": 2})
     data = service.search(request())
     assert data.status == "no_match" and data.groups == []
 

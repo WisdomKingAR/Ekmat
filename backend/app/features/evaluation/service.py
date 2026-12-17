@@ -26,7 +26,9 @@ from app.features.search.schemas import Profile, SearchRequest
 
 GOLD_COLUMNS = ["id", "lang", "query", "correct_ids", "district_id", "crop_id", "season", "split"]
 LANGS = ("mr", "hi", "en")
-SET_NAME = "Hand written gold set"
+SET_NAME = "Team questions, AI assisted, labelled by hand"
+REFUSE = "NONE"  # correct_ids value for a question that should get no answer
+MARGINS = (0.02, 0.04, 0.08)
 INDEX_FILES = ("rows.sqlite", "questions.npy", "answers.npy", "manifest.json")
 
 
@@ -44,6 +46,7 @@ class GoldQuery:
     crop_id: str | None
     season: str | None
     split: str
+    refuse: bool = False
 
     @property
     def has_profile(self) -> bool:
@@ -103,8 +106,10 @@ def load_gold(path: Path) -> list[GoldQuery]:
             raise GoldError(f"{where}: the same query is in both tune and test")
         ids.add(v["id"])
         correct = frozenset(part.strip() for part in v["correct_ids"].split(";") if part.strip())
+        refuse = correct == {REFUSE}
+        correct = frozenset() if refuse else correct
         gold.append(GoldQuery(v["id"], v["lang"], v["query"], correct, v["district_id"] or None,
-                              v["crop_id"] or None, v["season"] or None, v["split"]))
+                              v["crop_id"] or None, v["season"] or None, v["split"], refuse))
     return gold
 
 
@@ -136,40 +141,44 @@ def run_evaluation(corpus: Corpus, embedder, ranker, settings, gold: list[GoldQu
     data_dir = settings.data_dir
     everything = np.arange(len(corpus.rows))
     known = {row.id for row in corpus.rows}
-    unknown = sorted({i for q in gold for i in q.correct} - known)
+    unknown = sorted({i for q in gold for i in q.correct} - known - {"MISSING"})  # MISSING: nothing stored is right
     if unknown:
         raise GoldError(f"correct_ids not found in the index: {', '.join(unknown[:10])}")
 
     labelled = [q for q in gold if q.correct]
-    if len(labelled) < len(gold):
-        say(f"{len(gold) - len(labelled)} gold queries have no correct_ids and are left out")
+    refusals = [q for q in gold if q.refuse]
+    if len(labelled) + len(refusals) < len(gold):
+        say(f"{len(gold) - len(labelled) - len(refusals)} gold queries have no correct_ids and are left out")
     tune = [q for q in labelled if q.split == "tune"]
     test = [q for q in labelled if q.split == "test"]
 
-    vectors = _embed(embedder, labelled, "query")
+    vectors = _embed(embedder, labelled + refusals, "query")
+    refuse_tune = [q for q in refusals if q.split == "tune"]
+    refuse_test = [q for q in refusals if q.split == "test"]
     plain_vectors = _embed(embedder, test, "document")  # instruction off
 
     def retrieve(vector, k):
         return corpus.top_k(vector, everything, k)
 
-    def outcome(query, thresholds, number_guard=True, with_profile=True, timings=None):
+    def outcome(query, thresholds, number_guard=True, with_profile=True, timings=None, scope_rule=True):
         request = query.request(with_profile)
         start = time.perf_counter()
-        data = ranker.rank(vectors[query.id], request, thresholds=thresholds, number_guard=number_guard)
+        data = ranker.rank(vectors[query.id], request, thresholds=thresholds, number_guard=number_guard,
+                           **({} if scope_rule else {"scope_rule": False}))
         if timings is not None:
             timings.append((time.perf_counter() - start) * 1000)
         ids = tuple(g.representative.id for g in data.groups)
         return Outcome(data.status, ids, query.correct, float(data.confidence.score)), data
 
-    thresholds, t_low_grid = _tune(corpus, settings, tune, vectors, retrieve, outcome, say)
+    thresholds, t_low_grid = _tune(corpus, settings, tune, vectors, retrieve, outcome, say, refuse_tune)
     if thresholds is not None:
         data_dir.mkdir(parents=True, exist_ok=True)
         (data_dir / "thresholds.json").write_text(json.dumps(
             {"t_low": thresholds.t_low, "t_high": thresholds.t_high, "group": thresholds.group,
-             "source": "evaluation",
+             "source": "evaluation", "margin": thresholds.margin,
              "index": index_fingerprint(corpus.manifest)}, indent=2), encoding="utf-8")
         say(f"wrote thresholds.json: t_low={thresholds.t_low:.4f} t_high={thresholds.t_high:.4f} "
-            f"group={thresholds.group:.4f}")
+            f"group={thresholds.group:.4f} margin={thresholds.margin}")
 
     else:
         (data_dir / "thresholds.json").unlink(missing_ok=True)  # never leave an older tuning active
@@ -199,7 +208,7 @@ def run_evaluation(corpus: Corpus, embedder, ranker, settings, gold: list[GoldQu
     curve = []
     if thresholds is not None and test:
         for t_low in t_low_grid:
-            at = Thresholds(t_low, max(thresholds.t_high, t_low), thresholds.group, "evaluation")
+            at = Thresholds(t_low, max(thresholds.t_high, t_low), thresholds.group, "evaluation", thresholds.margin)
             results = [outcome(q, at)[0] for q in test]
             curve.append({"threshold": round(t_low, 4), "coverage": metrics.coverage(results),
                           "accuracyWhenAnswered": metrics.accuracy_when_answered(results)})
@@ -208,6 +217,11 @@ def run_evaluation(corpus: Corpus, embedder, ranker, settings, gold: list[GoldQu
         if thresholds is None:
             return None
         return metrics.share([outcome(q, thresholds, **options)[0].hit(1) for q in queries])
+
+    def refused(**options):
+        if thresholds is None:
+            return None
+        return metrics.share([not outcome(q, thresholds, **options)[0].answered for q in refuse_test])
 
     plain = {q.id: [corpus.rows[p].id for p, _ in retrieve(plain_vectors[q.id], 1)] for q in test}
     profiled = [q for q in test if q.has_profile]
@@ -221,6 +235,8 @@ def run_evaluation(corpus: Corpus, embedder, ranker, settings, gold: list[GoldQu
          "a": product_top1(profiled), "b": product_top1(profiled, with_profile=False)},
         {"name": f"512 versus {corpus.dim} dimensions, retrieval only", "metric": "top1",
          "a": _top1_at(corpus, test, vectors, 512), "b": _top1_at(corpus, test, vectors, corpus.dim)},
+        {"name": "Out of scope questions refused, with versus without the keyword rule", "metric": "share",
+         "a": refused(), "b": refused(scope_rule=False)},
     ]
 
     report = {
@@ -244,7 +260,7 @@ def _embed(embedder, queries: list[GoldQuery], kind: str) -> dict:
     return {q.id: v for q, v in zip(queries, embedder.embed([clean(q.query) for q in queries], kind))}
 
 
-def _tune(corpus, settings, tune, vectors, retrieve, outcome, say):
+def _tune(corpus, settings, tune, vectors, retrieve, outcome, say, refusals=()):
     """Returns (Thresholds or None, t_low grid). Sees tune queries only."""
     if not tune:
         say("tune split has no labelled queries: no thresholds written, product numbers stay null")
@@ -260,21 +276,28 @@ def _tune(corpus, settings, tune, vectors, retrieve, outcome, say):
             matrix = corpus.vectors([p for p, _ in found])
             similarities.extend(float(s) for s in (matrix @ matrix.T)[np.triu_indices(len(found), k=1)])
     t_low_grid = sorted(set(metrics.quantile_grid(best_scores, 11) + metrics.quantile_grid(candidate_scores, 6)))
-    group_grid = metrics.quantile_grid(similarities, 11, lowest=0.5) or [1.0]  # upper half: lower merges most pairs
-    say(f"sweeping {len(t_low_grid)} t_low x {len(group_grid)} group values on {len(tune)} tune queries")
+    for query in refusals:
+        found = retrieve(vectors[query.id], 1)
+        if found:
+            best_scores.append(found[0][1])
+    t_low_grid = sorted(set(metrics.quantile_grid(best_scores, 8)))
+    group_grid = metrics.quantile_grid(similarities, 6, lowest=0.5) or [1.0]  # upper half: lower merges most pairs
+    say(f"sweeping {len(t_low_grid)} t_low x {len(group_grid)} group x {len(MARGINS)} margin values "
+        f"on {len(tune)} tune and {len(refusals)} refusal queries")
 
     sweep = []
-    for t_low, group in product(t_low_grid, group_grid):
-        at = Thresholds(t_low, t_low, group, "evaluation")
-        sweep.append((t_low, group, [outcome(q, at)[0] for q in tune]))
+    for t_low, group, margin in product(t_low_grid, group_grid, MARGINS):
+        at = Thresholds(t_low, t_low, group, "evaluation", margin)
+        sweep.append((t_low, (group, margin), [outcome(q, at)[0] for q in tune],
+                      [outcome(q, at)[0] for q in refusals]))
     chosen = metrics.choose(sweep)
     if chosen is None:
         say(f"no setting answers at least {metrics.MIN_COVERAGE:.0%} of the tune queries: "
             "no thresholds written, product numbers stay null")
         return None, t_low_grid
-    t_low, group = chosen
-    results = next(o for low, grp, o in sweep if (low, grp) == chosen)
-    return Thresholds(t_low, metrics.choose_t_high(results, t_low), group, "evaluation"), t_low_grid
+    t_low, (group, margin) = chosen
+    results = next(entry[2] for entry in sweep if entry[:2] == chosen)
+    return Thresholds(t_low, metrics.choose_t_high(results, t_low), group, "evaluation", margin), t_low_grid
 
 
 def _top1_at(corpus: Corpus, queries, vectors, dim: int) -> float | None:

@@ -16,6 +16,7 @@ class Thresholds:
     t_high: float  # best score at or above this may count as high confidence
     group: float  # answer similarity needed to join a group
     source: str  # "evaluation" or "manual"
+    margin: float | None = None  # only rows this close to the best score are grouped
 
     @property
     def tuned(self) -> bool:
@@ -35,4 +36,5 @@ def load_thresholds(data_dir: Path) -> Thresholds | None:
     if "index" in raw and (not manifest.exists() or raw["index"] != index_fingerprint(
             json.loads(manifest.read_text(encoding="utf-8")))):
         return None  # tuned on a different index
-    return Thresholds(float(raw["t_low"]), float(raw["t_high"]), float(raw["group"]), str(raw["source"]))
+    return Thresholds(float(raw["t_low"]), float(raw["t_high"]), float(raw["group"]), str(raw["source"]),
+                      None if raw.get("margin") is None else float(raw["margin"]))

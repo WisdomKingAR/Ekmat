@@ -19,6 +19,7 @@ from app.features.search import grouping, narrowing
 from app.features.search.decision import confidence_level
 from app.features.search.schemas import (Confidence, Group, Profile, Representative, SearchData,
                                          SearchRequest, Stats)
+from app.features.search.scope import out_of_scope
 
 
 class SearchService:
@@ -34,11 +35,11 @@ class SearchService:
         return self._rank(vectors[0], request, self.thresholds, True, started)
 
     def rank(self, vector: np.ndarray, request: SearchRequest, thresholds: Thresholds | None = None,
-             number_guard: bool = True) -> SearchData:
+             number_guard: bool = True, scope_rule: bool = True) -> SearchData:
         """Everything after the embedding call. Used by evaluation with precomputed vectors."""
-        return self._rank(vector, request, self.thresholds if thresholds is None else thresholds, number_guard, time.perf_counter())
+        return self._rank(vector, request, self.thresholds if thresholds is None else thresholds, number_guard, time.perf_counter(), scope_rule)
 
-    def _rank(self, vector, request, thresholds, number_guard, started) -> SearchData:
+    def _rank(self, vector, request, thresholds, number_guard, started, scope_rule=True) -> SearchData:
         settings, corpus = self.settings, self.corpus
 
         filters = narrowing.requested_filters(request)
@@ -66,7 +67,11 @@ class SearchService:
         if thresholds is None:  # never invent a default threshold
             return result("no_match", "low")
 
-        kept = [(p, s) for p, s in hits if s >= thresholds.t_low]
+        if scope_rule and out_of_scope(request.query):
+            return result("no_match", "low")
+
+        floor = thresholds.t_low if thresholds.margin is None else max(thresholds.t_low, score - thresholds.margin)
+        kept = [(p, s) for p, s in hits if s >= floor]
         if not kept:
             return result("no_match", "low")
 
@@ -87,7 +92,7 @@ class SearchService:
         groups = [self._group(n, [rows[i] for i in c], vectors[c], total) for n, c in enumerate(clusters, 1)]
 
         question = None
-        if len(clusters) >= 2:
+        if len(clusters) >= 2 and min(len(c) for c in clusters[:2]) >= settings.min_question_group:
             first, second = ([rows[i] for i in c] for c in clusters[:2])
             question = narrowing.pick_question(first, second, narrowing.fixed_attributes(filters))
         if question is not None:

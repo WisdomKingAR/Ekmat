@@ -77,7 +77,7 @@ def test_full_run_reports_hand_computed_numbers(setup):
     # one batch per variant: every labelled query once with the instruction, test ones once without
     assert [(len(texts), kind) for texts, kind in embedder.calls] == [(6, "query"), (3, "document")]
     mr, hi, en = report["sets"][0]["byLang"]
-    assert report["sets"][0]["name"] == "Hand written gold set (test split)"
+    assert report["sets"][0]["name"] == "Team questions, AI assisted, labelled by hand (test split)"
     assert report["sets"][0]["size"] == 3
     assert (en["n"], en["baselineTop1"], en["baselineTop3"], en["productTop1"]) == (2, 0.5, 1.0, 0.5)
     assert (mr["n"], mr["baselineTop1"]) == (1, 1.0)

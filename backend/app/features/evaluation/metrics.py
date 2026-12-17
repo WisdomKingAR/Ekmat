@@ -55,24 +55,30 @@ def quantile_grid(values: list[float], steps: int, lowest: float = 0.0) -> list[
     return sorted({float(v) for v in picked})
 
 
-def choose(sweep: list[tuple[float, float, list[Outcome]]]) -> tuple[float, float] | None:
-    """Pick (t_low, group) from (t_low, group, tune outcomes) entries.
+def choose(sweep: list[tuple]) -> tuple | None:
+    """Pick the settings from (t_low, group, outcomes) or (t_low, group, outcomes, refusals) entries.
+
+    With questions that should be refused, the share of right decisions over all of them comes first.
 
     Rule: coverage at least 0.5; then highest accuracy when answered; ties go to higher
     coverage, then higher top 3 accuracy, then the higher t_low (rejects more unseen junk),
     then the higher group threshold (mixes fewer different answers).
     """
     ranked = []
-    for t_low, group, outcomes in sweep:
+    for index, (t_low, group, outcomes, *rest) in enumerate(sweep):
         covered, accuracy = coverage(outcomes), accuracy_when_answered(outcomes)
         if covered is None or covered < MIN_COVERAGE or accuracy is None:
             continue
         top3 = share([o.hit(3) for o in outcomes if o.answered])
-        ranked.append((accuracy, covered, top3, t_low, group))
+        refusals = rest[0] if rest else []
+        right = 0.0
+        if refusals:
+            right = share([o.hit(1) for o in outcomes] + [not o.answered for o in refusals])
+        ranked.append((right, accuracy, covered, top3, t_low, group, index))
     if not ranked:
         return None
     best = max(ranked)
-    return best[3], best[4]
+    return best[4], best[5]
 
 
 def choose_t_high(outcomes: list[Outcome], t_low: float) -> float:
