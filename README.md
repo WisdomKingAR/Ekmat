@@ -63,6 +63,47 @@ All warning and label text is fixed and typed by the team. Nothing is translated
 
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
+## System architecture
+
+```mermaid
+flowchart TB
+    subgraph build["Built once, before anyone asks"]
+        csv["Kisan Call Centre records<br/>Maharashtra, data.gov.in"] --> ingest["Filter, sample 50,000,<br/>mask phone numbers and emails"]
+        ingest --> index[("Index<br/>NumPy vectors + SQLite rows")]
+        csv --> counts["Count calls by<br/>district and month"]
+    end
+
+    subgraph browser["Farmer's browser: React app on Vercel"]
+        ask["Question in Marathi,<br/>Hindi or English"]
+        alert["District list<br/>(location stays on the phone)"]
+        card["Stored answer, unchanged,<br/>with pesticide warnings"]
+    end
+
+    subgraph api["API: FastAPI on Render"]
+        context["Join a short follow up<br/>with the earlier question"]
+        search["Keep to the named crop and problem,<br/>find the nearest stored questions"]
+        decide{"Price or scheme question,<br/>or nothing close enough?"}
+        group["Group answers that agree,<br/>keep different doses apart"]
+        which["Ask which crop<br/>or what it is about"]
+        none["No answer,<br/>official links"]
+    end
+
+    model{{"Param 2 Embedding<br/>(event API), the only AI model"}}
+
+    ask --> context --> search --> decide
+    context <-->|"question to vector"| model
+    ingest <-->|"texts to vectors"| model
+    index --> search
+    decide -->|yes| none
+    decide -->|no| group
+    group -->|unsure| which
+    group -->|clear| card
+    counts --> alert
+    alert -->|"tap a problem"| ask
+```
+
+Every rule outside the model box is plain code. No part of the system writes text.
+
 ## What to watch for near you
 
 On the home page a farmer can allow location, or pick a district, and see which crop problems
