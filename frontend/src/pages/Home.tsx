@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Database, ShieldCheck, Sprout } from "lucide-react";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
-import { SearchBar } from "../components/SearchBar";
+import { SearchBar } from "../features/search/components/SearchBar";
+import { ExampleQuestions } from "../features/search/components/ExampleQuestions";
 
 interface HomeProps {
   dark: boolean;
@@ -15,10 +16,10 @@ export function Home({ dark }: HomeProps) {
   const { lang } = useLang();
   const s = getStrings(lang);
 
-  function handleSearch() {
-    const trimmed = query.trim();
+  function goToSearch(text: string) {
+    const trimmed = text.trim();
     if (!trimmed) return;
-    navigate(`/search?q=${encodeURIComponent(trimmed)}`);
+    navigate(`/search#q=${encodeURIComponent(trimmed)}`);
   }
 
   return (
@@ -66,7 +67,7 @@ export function Home({ dark }: HomeProps) {
         >
           <img
             src="/images/farmer.jpg"
-            alt="Farmer using smartphone"
+            alt={s.home.imageAlt}
             className="w-full h-full object-cover object-top"
           />
         </div>
@@ -88,10 +89,10 @@ export function Home({ dark }: HomeProps) {
           <SearchBar
             value={query}
             onChange={setQuery}
-            onSubmit={handleSearch}
-            placeholder={s.home.placeholder}
-            buttonLabel={s.home.button}
+            onSubmit={() => goToSearch(query)}
           />
+
+          <ExampleQuestions onPick={goToSearch} onDark />
 
           <div className="flex flex-wrap items-center gap-6 pt-2 text-[#F3E9D2]">
             <div className="flex items-center gap-2.5 pr-6 border-r border-[#F3E9D2]/25">

@@ -5,7 +5,7 @@ import { Navbar } from "./components/Navbar";
 import { Home } from "./pages/Home";
 import { Search } from "./pages/Search";
 import { Evaluation } from "./pages/Evaluation";
-import { About } from "./pages/About";
+import { About } from "./features/about/About";
 import { NotFound } from "./pages/NotFound";
 
 function AppShell({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => void }) {

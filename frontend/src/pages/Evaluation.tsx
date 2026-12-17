@@ -1,137 +1,139 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Legend,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import evaluationData from "../data/evaluation.json";
+import { ExpandableText } from "../components/ExpandableText";
+import { getEvaluation } from "../features/evaluation/api";
+import { CoverageChart } from "../features/evaluation/components/CoverageChart";
+import { DataTable } from "../features/evaluation/components/DataTable";
+import { count, percent } from "../features/evaluation/format";
+import type { EvaluationData } from "../features/evaluation/types";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
+import { useResource } from "../lib/useResource";
 
-function formatMetric(val: number | string | null | undefined, notMeasured: string) {
-  if (val === null || val === undefined) return notMeasured;
-  return typeof val === "number" ? `${val}%` : val;
-}
+const H2 = "text-lg font-bold text-[var(--text)]";
+const MUTED = "text-sm text-[var(--text-muted)]";
 
 export function Evaluation() {
   const { lang } = useLang();
   const s = getStrings(lang);
+  const e = s.evaluation;
+  const { data, failed, retry } = useResource<EvaluationData>(getEvaluation);
+  const none = e.notMeasured;
 
   return (
-    <div className="w-full min-h-[calc(100vh-4rem)] px-6 md:px-10 py-6 space-y-6">
-      <h1 lang={lang} className="text-3xl md:text-4xl font-bold text-[var(--text)]">
-        {s.evaluation.heading}
-      </h1>
+    <div lang={lang} className="w-full min-h-[calc(100vh-4rem)] px-4 sm:px-6 md:px-10 py-6 space-y-6">
+      <h1 className="text-3xl md:text-4xl font-bold text-[var(--text)]">{e.heading}</h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <section className="md:col-span-6 space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text)]">
-            {s.evaluation.sec1}
-          </h2>
-          <div className="card-surface overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--border)]/35">
-                  <th lang={lang} className="p-3 font-bold">{s.evaluation.colLanguage}</th>
-                  <th className="p-3 font-bold">{s.evaluation.colAccuracy}</th>
-                  <th className="p-3 font-bold">{s.evaluation.colAnswered}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {evaluationData.languages.map((row) => (
-                  <tr key={row.language} className="border-b border-[var(--border)] last:border-b-0">
-                    <td className="p-3 font-semibold">{row.language}</td>
-                    <td lang={lang} className="p-3 text-[var(--text-muted)]">
-                      {formatMetric(row.accuracy, s.evaluation.notMeasured)}
-                    </td>
-                    <td lang={lang} className="p-3 text-[var(--text-muted)]">
-                      {formatMetric(row.answered, s.evaluation.notMeasured)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+      {failed ? (
+        <div role="alert" className="card-surface p-5 space-y-3">
+          <p className="font-bold text-red-600">{e.loadFailed}</p>
+          <button
+            type="button"
+            onClick={retry}
+            className="px-5 py-2 rounded-full bg-[var(--btn-bg)] text-[var(--btn-text)] text-sm font-bold cursor-pointer"
+          >
+            {s.common.retry}
+          </button>
+        </div>
+      ) : !data ? (
+        <p role="status" className={MUTED}>
+          {s.common.loading}
+        </p>
+      ) : (
+        <>
+          {data.generatedAt && (
+            <p className={MUTED}>
+              {e.generatedAt}: {data.generatedAt}
+            </p>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <section className="md:col-span-7 space-y-3 min-w-0">
+              <h2 className={H2}>{e.sec1}</h2>
+              {data.sets.length === 0 && <p className={MUTED}>{none}</p>}
+              {data.sets.map((set) => (
+                <div key={set.id} className="space-y-1.5">
+                  <p className={MUTED}>
+                    <span lang="en">{set.name}</span>. {e.setSize}: {count(set.size, none)}
+                  </p>
+                  <DataTable
+                    head={[e.colLanguage, e.colCount, e.baselineTop1, e.productTop1, e.baselineTop3, e.productTop3]}
+                    rows={set.byLang.map((row) => [
+                      s.languages[row.lang],
+                      count(row.n, none),
+                      percent(row.baselineTop1, none),
+                      percent(row.productTop1, none),
+                      percent(row.baselineTop3, none),
+                      percent(row.productTop3, none),
+                    ])}
+                  />
+                </div>
+              ))}
+            </section>
+
+            <section className="md:col-span-5 space-y-3 min-w-0">
+              <h2 className={H2}>{e.sec2}</h2>
+              <CoverageChart curve={data.curve} />
+            </section>
           </div>
-          <h2 className="text-lg font-bold text-[var(--text)] pt-2">
-            {s.evaluation.sec2}
-          </h2>
-        </section>
 
-        <section className="md:col-span-6">
-          <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={evaluationData.languages}>
-                <CartesianGrid strokeDasharray="3 3" stroke="var(--border)" />
-                <XAxis dataKey="language" stroke="var(--text)" />
-                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} unit="%" stroke="var(--text)" />
-                <Tooltip />
-                <Legend verticalAlign="top" align="right" />
-                <Bar dataKey="accuracy" name="Accuracy" fill="var(--success)" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="answered" name="Answered" fill="var(--accent)" radius={[4, 4, 0, 0]} />
-              </BarChart>
-            </ResponsiveContainer>
+          <section className="space-y-3">
+            <h2 className={H2}>{e.sec3}</h2>
+            {data.ablations.length === 0 ? (
+              <p className={MUTED}>{none}</p>
+            ) : (
+              <>
+                <p className={MUTED}>{e.abNote}</p>
+                <DataTable
+                  head={[e.colMethod, e.colMetric, "A", "B"]}
+                  rows={data.ablations.map((row) => [
+                    <span lang="en">{row.name}</span>,
+                    <span lang="en">{row.metric}</span>,
+                    percent(row.a, none),
+                    percent(row.b, none),
+                  ])}
+                />
+              </>
+            )}
+          </section>
+
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+            <section className="md:col-span-7 space-y-3 min-w-0">
+              <h2 className={H2}>{e.sec4}</h2>
+              {data.failures.length === 0 ? (
+                <p className={MUTED}>{data.generatedAt ? e.noFailures : none}</p>
+              ) : (
+                <ul className="space-y-3">
+                  {data.failures.map((f, i) => (
+                    <li key={i} className="card-surface p-4 space-y-1.5 text-sm">
+                      <p lang={f.lang} className="font-bold text-[var(--text)] break-words">
+                        {f.query}
+                      </p>
+                      <p lang="en" className={MUTED}>
+                        {f.reason}
+                      </p>
+                      {f.shown && (
+                        <>
+                          <p className="font-semibold text-[var(--text)]">{e.shown}</p>
+                          <ExpandableText text={f.shown} className={MUTED} />
+                        </>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+
+            <section className="md:col-span-5 space-y-3 min-w-0">
+              <h2 className={H2}>{e.sec5}</h2>
+              <DataTable
+                rows={(Object.keys(e.scale) as (keyof typeof e.scale)[]).map((k) => [
+                  e.scale[k],
+                  count(data.scale[k], none),
+                ])}
+              />
+            </section>
           </div>
-        </section>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-        <section className="md:col-span-5 space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text)]">
-            {s.evaluation.sec3}
-          </h2>
-          <div className="card-surface overflow-x-auto">
-            <table className="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--border)]/35">
-                  <th className="p-3 font-bold">{s.evaluation.colMethod}</th>
-                  <th className="p-3 font-bold">{s.evaluation.colAccuracy}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {evaluationData.ablations.map((row) => (
-                  <tr key={row.method} className="border-b border-[var(--border)] last:border-b-0">
-                    <td className="p-3 font-semibold">{row.method}</td>
-                    <td lang={lang} className="p-3 text-[var(--text-muted)]">
-                      {formatMetric(row.accuracy, s.evaluation.notMeasured)}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="md:col-span-4 space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text)]">
-            {s.evaluation.sec4}
-          </h2>
-          <ul className="list-disc pl-5 space-y-1.5 text-sm text-[var(--text-muted)]">
-            {s.evaluation.failures.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="md:col-span-3 space-y-3">
-          <h2 className="text-lg font-bold text-[var(--text)]">
-            {s.evaluation.sec5}
-          </h2>
-          <ul className="list-disc pl-5 space-y-1.5 text-sm text-[var(--text-muted)]">
-            <li>
-              {s.evaluation.feasibility.deployment}:{" "}
-              <span lang={lang}>{formatMetric(evaluationData.feasibility.deployment, s.evaluation.notMeasured)}</span>
-            </li>
-            <li>
-              {s.evaluation.feasibility.scalability}:{" "}
-              <span lang={lang}>{formatMetric(evaluationData.feasibility.scalability, s.evaluation.notMeasured)}</span>
-            </li>
-          </ul>
-        </section>
-      </div>
+        </>
+      )}
     </div>
   );
 }

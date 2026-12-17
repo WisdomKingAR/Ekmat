@@ -1,6 +1,6 @@
 import { RotateCcw } from "lucide-react";
-import { getStrings } from "../i18n/strings";
-import { useLang } from "../i18n/useLang";
+import { getStrings } from "../../../i18n/strings";
+import { useLang } from "../../../i18n/useLang";
 
 interface EmptyStateProps {
   onRetry: () => void;
@@ -11,7 +11,7 @@ export function EmptyState({ onRetry }: EmptyStateProps) {
   const s = getStrings(lang);
 
   return (
-    <section className="relative w-full min-h-[calc(100vh-4rem)] overflow-hidden flex flex-col items-center justify-center px-6 pb-36 text-center">
+    <section className="relative w-full min-h-[32rem] rounded-xl overflow-hidden flex flex-col items-center justify-center px-6 pb-36 text-center">
       <div className="max-w-lg mx-auto space-y-4 z-10">
         <div className="flex justify-center">
           <svg viewBox="0 0 160 120" fill="none" className="w-40 h-32" aria-hidden="true">
@@ -37,6 +37,10 @@ export function EmptyState({ onRetry }: EmptyStateProps) {
 
         <p lang={lang} className="text-base md:text-lg text-[var(--text-muted)]">
           {s.noResults.subtext}
+        </p>
+
+        <p lang={lang} className="text-sm text-[var(--text-muted)]">
+          {s.noResults.scope}
         </p>
 
         <div className="pt-2">

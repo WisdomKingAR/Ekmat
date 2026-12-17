@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
-import { getStrings } from "../i18n/strings";
-import { useLang } from "../i18n/useLang";
+import { getStrings } from "../../i18n/strings";
+import { useLang } from "../../i18n/useLang";
+
+/* Official names, kept in English in every language. */
+const DATASET = "District wise and month wise queries of farmers in Kisan Call Centre (KCC)";
+const LICENCE = "National Data Sharing and Accessibility Policy (NDSAP)";
 
 export function About() {
   const [copied, setCopied] = useState(false);
@@ -9,13 +13,13 @@ export function About() {
   const s = getStrings(lang);
 
   function copyLicence() {
-    navigator.clipboard?.writeText("CC BY-NC-SA 4.0");
+    navigator.clipboard?.writeText(LICENCE);
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   }
 
   return (
-    <div className="relative w-full min-h-[calc(100vh-4rem)] overflow-hidden px-6 md:px-10 py-8">
+    <div lang={lang} className="relative w-full min-h-[calc(100vh-4rem)] overflow-hidden px-6 md:px-10 py-8">
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
         <div className="md:col-span-8 space-y-6 z-10">
           <h1 className="text-3xl md:text-4xl font-bold text-[var(--text)]">
@@ -26,17 +30,20 @@ export function About() {
             <h2 className="text-xl font-bold text-[var(--text)]">
               {s.about.kccTitle}
             </h2>
+            <p lang="en" className="text-base font-semibold text-[var(--text)]">
+              {DATASET}
+            </p>
             <p className="text-base text-[var(--text-muted)]">
               {s.about.kccBody}
             </p>
-            <div className="flex items-center gap-2 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <span className="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-[var(--accent)]/40 text-[var(--text)] text-sm font-bold">
-                {s.about.licence}
+                {s.about.licence}: {LICENCE}
               </span>
               <button
                 type="button"
                 onClick={copyLicence}
-                aria-label="Copy licence"
+                aria-label={s.about.copyLicence}
                 className="p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--text)] hover:opacity-80 cursor-pointer"
               >
                 {copied ? <Check className="w-4 h-4 text-[var(--success)]" /> : <Copy className="w-4 h-4" />}
@@ -56,6 +63,11 @@ export function About() {
             <p className="text-base text-[var(--text-muted)]">
               {s.about.modelBody}
             </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-base text-[var(--text-muted)]">
+              {s.about.modelCalls.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </section>
 
           <section className="space-y-2">

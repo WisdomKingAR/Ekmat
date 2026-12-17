@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Menu, Wheat, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 import { getStrings } from "../i18n/strings";
 import { useLang, type Lang } from "../i18n/useLang";
 
@@ -10,7 +11,7 @@ interface NavbarProps {
   isHome: boolean;
 }
 
-export function Navbar({ dark, isHome }: NavbarProps) {
+export function Navbar({ dark, onToggleTheme, isHome }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang, setLang } = useLang();
   const s = getStrings(lang);
@@ -19,7 +20,7 @@ export function Navbar({ dark, isHome }: NavbarProps) {
   const langSwitcher = (
     <div
       role="group"
-      aria-label="Language"
+      aria-label={s.common.language}
       className={`inline-flex items-center rounded-lg border overflow-hidden ${
         useDarkNav ? "border-[#3A3220]" : "border-[var(--border)]"
       }`}
@@ -69,7 +70,7 @@ export function Navbar({ dark, isHome }: NavbarProps) {
           : "border-[var(--border)] bg-[var(--card)] text-[var(--text)]"
       }`}
     >
-      <div className="w-full px-6 md:px-10 h-16 flex items-center justify-between gap-4">
+      <div className="w-full px-4 sm:px-6 md:px-10 h-16 flex items-center justify-between gap-4">
         <NavLink
           to="/"
           className={`flex items-center gap-2.5 font-bold text-lg ${
@@ -83,7 +84,7 @@ export function Navbar({ dark, isHome }: NavbarProps) {
         </NavLink>
 
         <div className="hidden md:flex items-center gap-3">
-          <nav aria-label="Primary" className="flex items-center gap-1">
+          <nav aria-label={s.common.mainMenu} className="flex items-center gap-1">
             <NavLink to="/" end className={linkClass}>
               {s.nav.home}
             </NavLink>
@@ -95,6 +96,7 @@ export function Navbar({ dark, isHome }: NavbarProps) {
             </NavLink>
           </nav>
           {langSwitcher}
+          <ThemeToggle dark={dark} onToggle={onToggleTheme} />
         </div>
 
         <div className="flex md:hidden items-center gap-2">
@@ -102,9 +104,11 @@ export function Navbar({ dark, isHome }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-label={menuOpen ? s.common.closeMenu : s.common.openMenu}
             aria-expanded={menuOpen}
-            className="p-2 rounded-lg border border-[var(--border)] text-[var(--text)]"
+            className={`p-2 rounded-lg border ${
+              useDarkNav ? "border-[#3A3220] text-[#F3E9D2]" : "border-[var(--border)] text-[var(--text)]"
+            }`}
           >
             {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -113,8 +117,10 @@ export function Navbar({ dark, isHome }: NavbarProps) {
 
       {menuOpen && (
         <nav
-          aria-label="Mobile"
-          className="md:hidden border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-col gap-1"
+          aria-label={s.common.mainMenu}
+          className={`md:hidden border-t px-4 py-3 flex flex-col gap-1 ${
+            useDarkNav ? "border-[#3A3220] bg-[#12100A]" : "border-[var(--border)] bg-[var(--card)]"
+          }`}
         >
           <NavLink to="/" end className={linkClass} onClick={() => setMenuOpen(false)}>
             {s.nav.home}
@@ -125,6 +131,9 @@ export function Navbar({ dark, isHome }: NavbarProps) {
           <NavLink to="/about" className={linkClass} onClick={() => setMenuOpen(false)}>
             {s.nav.about}
           </NavLink>
+          <div className="px-3 py-2">
+            <ThemeToggle dark={dark} onToggle={onToggleTheme} />
+          </div>
         </nav>
       )}
     </header>

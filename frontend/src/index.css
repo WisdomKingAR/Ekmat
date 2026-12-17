@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* dark: follows the theme toggle (.dark on <html>), not the operating system. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --bg: #FBF3E2;
   --card: #FFFBF2;

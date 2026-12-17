@@ -1,6 +1,10 @@
+import { getStrings } from "../../../i18n/strings";
+import { useLang } from "../../../i18n/useLang";
+
 export function Skeleton() {
+  const { lang } = useLang();
   return (
-    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading">
+    <div className="space-y-4 animate-pulse" aria-busy="true" aria-label={getStrings(lang).common.loading}>
       {[1, 2].map((i) => (
         <div key={i} className="card-surface p-5 space-y-3">
           <div className="flex items-center gap-3">
