@@ -11,9 +11,16 @@ import { useResource } from "../lib/useResource";
 type LangRow = EvaluationData["sets"][number]["byLang"][number];
 const SCORES = ["baselineTop1", "productTop1", "baselineTop3", "productTop3"] as const;
 
-/** "15/18 (83%)": the count matters more than the share on a set this small. */
+/** "15/18 (83%)": the count matters more than the share on a set this small. Phones show the count. */
 const score = (share: number | null, n: number | null, none: string) =>
-  share === null || n === null ? none : `${Math.round(share * n)}/${n} (${percent(share, none)})`;
+  share === null || n === null ? (
+    none
+  ) : (
+    <span className="whitespace-nowrap">
+      {Math.round(share * n)}/{n}
+      <span className="hidden sm:inline"> ({percent(share, none)})</span>
+    </span>
+  );
 const total = (rows: LangRow[]) => rows.reduce((sum, r) => sum + (r.n ?? 0), 0) || null;
 function overall(rows: LangRow[], key: (typeof SCORES)[number]) {
   const n = total(rows);
@@ -74,16 +81,14 @@ export function Evaluation() {
                     <span lang="en">{set.name}</span>. {e.setSize}: {count(set.size, none)}
                   </p>
                   <DataTable
-                    head={[e.colLanguage, e.colCount, e.baselineTop1, e.productTop1, e.baselineTop3, e.productTop3]}
+                    head={[e.colLanguage, e.baselineTop1, e.productTop1, e.baselineTop3, e.productTop3]}
                     rows={[
                       ...set.byLang.map((row) => [
                         s.languages[row.lang],
-                        count(row.n, none),
                         ...SCORES.map((key) => score(row[key], row.n, none)),
                       ]),
                       [
                         <strong>{e.allRow}</strong>,
-                        count(total(set.byLang), none),
                         ...SCORES.map((key) => <strong>{score(overall(set.byLang, key), total(set.byLang), none)}</strong>),
                       ],
                     ]}
