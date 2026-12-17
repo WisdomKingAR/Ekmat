@@ -9,6 +9,7 @@ import { ApiError } from "../../lib/apiClient";
 import { postSearch } from "../search/api";
 import { typedLang } from "../search/facts";
 import { AnswerCard } from "../search/components/AnswerCard";
+import { AnswerCaveat } from "../search/components/AnswerCaveat";
 import { AskedHazard } from "../search/components/AskedHazard";
 import { ExampleQuestions } from "../search/components/ExampleQuestions";
 import { NarrowQuestion } from "../search/components/NarrowQuestion";
@@ -228,6 +229,7 @@ function ReplyView({ turn, onRetry }: { turn: Turn; onRetry: (narrowing: Narrowi
   return (
     <div className="space-y-2">
       {context}
+      <AnswerCaveat question={turn.text} followUp={Boolean(data.contextQuery)} />
       {(data.status === "needs_question" || data.confidence.level === "low") && (
         <p lang={lang} className="text-xs font-semibold text-[var(--text-muted)]">
           {s.search.lessCertain}

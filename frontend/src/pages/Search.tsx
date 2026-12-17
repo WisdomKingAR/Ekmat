@@ -4,6 +4,7 @@ import { UI } from "../i18n/names";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 import { AnswerCard } from "../features/search/components/AnswerCard";
+import { AnswerCaveat } from "../features/search/components/AnswerCaveat";
 import { AskedHazard } from "../features/search/components/AskedHazard";
 import { EmptyState } from "../features/search/components/EmptyState";
 import { ExampleQuestions } from "../features/search/components/ExampleQuestions";
@@ -122,6 +123,8 @@ export function Search() {
             {s.search.profileRelaxed}
           </p>
         )}
+
+        <AnswerCaveat question={submitted} />
 
         <div className="space-y-4">
           {data.groups.slice(0, showAll ? undefined : 1).map((g, idx) => (
