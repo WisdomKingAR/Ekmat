@@ -5,6 +5,7 @@ import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 import { SearchBar } from "../features/search/components/SearchBar";
 import { ExampleQuestions } from "../features/search/components/ExampleQuestions";
+import { DistrictAlert } from "../features/alerts/DistrictAlert";
 
 interface HomeProps {
   dark: boolean;
@@ -91,6 +92,8 @@ export function Home({ dark }: HomeProps) {
             onChange={setQuery}
             onSubmit={() => goToSearch(query)}
           />
+
+          <DistrictAlert onAsk={goToSearch} />
 
           <ExampleQuestions onPick={goToSearch} onDark />
 

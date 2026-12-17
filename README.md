@@ -42,6 +42,18 @@ by plain pattern matching. Those key facts are not measured and can miss things,
 
 Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and are not translated.
 
+## What to watch for near you
+
+On the home page a farmer can allow location, or pick a district, and see which crop problems
+farmers there usually called about in this month of past years. It is plain counting over the 536,752
+raw call records (`backend/scripts/district_alerts.py`), no model. The nearest district is worked out
+in the browser from a built in list of approximate district centres, and the location is never sent
+anywhere. Tapping an item runs an ordinary search.
+
+It is not a live outbreak warning. Only about one call in ten names both a crop and a problem in its
+question text, so the counts are a part of all calls, and more calls does not prove more disease.
+8 of the 36 districts have too few such calls in any month to show anything.
+
 ## Results
 
 Test split, 18 farming questions. The first answer was for the right crop and problem in **16 of 18**
@@ -65,6 +77,9 @@ Model: **Param 2 Embedding** (event API). All calls go through `backend/app/core
    `scripts/label_page.py`, `scripts/evaluation_folder.py`), with and without the instruction.
 6. Speed check: a sample of stored texts (`scripts/embed_all.py --probe`).
 7. Setup: a few hand made sentences to check the API format.
+
+8. Offline, once: the questions behind the district list are embedded to check that each one finds an
+   answer in all three languages (`scripts/district_alerts.py`).
 
 Retries of a failed request repeat the same call. Nothing else calls any model: no LLM, other
 embedding model, re-ranker, speech or translation service. Stored vector files are cached output of
