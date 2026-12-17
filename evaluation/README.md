@@ -20,6 +20,7 @@ Out of scope questions refused: **14 of 14** with the keyword rule, **5 of 14** 
 
 ## Read these numbers with care
 
+- 2 of Ekmat's 15 correct first answers appear only after a narrowing question is answered or skipped.
 - The set is small. One question moves a language by 17 points.
 - "Correct" means same crop and same problem. The labeller has no farming training, so this does
   not show that the advice is agronomically right.

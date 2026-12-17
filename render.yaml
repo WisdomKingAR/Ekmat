@@ -1,4 +1,4 @@
-# Not yet deployed. The index is committed in backend/deploy/index.
+# The index is committed in backend/deploy/index.
 services:
   - type: web
     name: ekmat-api

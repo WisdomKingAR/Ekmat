@@ -12,6 +12,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
@@ -72,13 +74,21 @@ def main() -> None:
             totals["refused"] += row["ekmat_correct"]
         else:
             row["ekmat_correct"] = bool(shown) and shown[0].id in correct
+            row["ekmat_top3_correct"] = any(r.id in correct for r in shown[:3])
+            nearest = [corpus.rows[p].id for p, _ in corpus.top_k(vector, np.arange(len(corpus.rows)), 3)]
+            row["nearest_only_correct"] = nearest[0] in correct
+            row["nearest_only_top3_correct"] = bool(correct & set(nearest))
             totals["n"] += 1
             totals["ekmat1"] += row["ekmat_correct"]
-            totals["ekmat3"] += any(r.id in correct for r in shown[:3])
+            totals["ekmat3"] += row["ekmat_top3_correct"]
+            totals["nearest1"] += row["nearest_only_correct"]
+            totals["nearest3"] += row["nearest_only_top3_correct"]
+            totals["asked_first"] += row["ekmat_correct"] and result.status == "needs_question"
         out.append(row)
 
     folder = ROOT / "evaluation"
-    columns = ["id", "lang", "query", "status", "ekmat_correct",
+    columns = ["id", "lang", "query", "status", "ekmat_correct", "ekmat_top3_correct", "nearest_only_correct",
+               "nearest_only_top3_correct",
                "ekmat_first_answer", "keyword_first_answer"]
     with (folder / "outputs.csv").open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, columns)

@@ -1,7 +1,7 @@
 # How to fill gold_queries.csv
 
 Correct rows are picked by a person. Say so wherever AI helped with anything else.
-Aim for about 25 queries across Marathi, Hindi and English.
+The set has 64 queries across Marathi, Hindi and English.
 
 ## Columns
 
@@ -40,7 +40,7 @@ A query with empty `correct_ids` is left out of all numbers.
   wrong unless you add its id yourself, so the labels can favour the plain baseline.
 * The product is counted correct only when the row shown on a group card is in `correct_ids`.
 * The set is small. One query can move a percentage a lot, so always show `n` with it.
-* Every query here has an answer, so the numbers do not show how well nonsense is rejected.
+* Refusal is measured on the `NONE` rows only, which are a narrow kind of out of scope question.
 * Search time (p50 and p95) covers ranking on this computer only. It leaves out the call to the
   embedding API and the network.
 * The baseline searches all rows and ignores the profile.

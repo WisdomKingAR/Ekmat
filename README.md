@@ -28,7 +28,8 @@ Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and
 
 Test split, 18 farming questions. The first answer was for the right crop and problem in **15 of 18**
 (Param 2 nearest match alone: 12 of 18). A right one was in the top three in **17 of 18**. All **14**
-out of scope questions were refused. The set is small and was not judged by a farming expert: read
+out of scope questions were refused. In 2 of the 15, Ekmat first asks one narrowing question and
+shows the answer after the farmer replies or skips. The set is small and was not judged by a farming expert: read
 [`evaluation/`](evaluation/README.md) before quoting these.
 
 ## Every model call
@@ -38,6 +39,7 @@ Model: **Param 2 Embedding** (event API). All calls go through `backend/app/core
 1. Offline index build: stored question texts, sent as documents.
 2. Offline index build: stored answer texts, sent as documents.
 3. Run time: the farmer's question, sent as a query with a retrieval instruction, once per search.
+   A reply to a narrowing question is a new search, so it sends the question again.
 4. Offline, once: the four example questions (`scripts/cache_examples.py`). Their saved vectors are
    reused at run time, so those buttons make no call.
 5. Offline evaluation and labelling: test and tune questions (`scripts/evaluate.py`,
@@ -91,6 +93,10 @@ Accessibility Policy (NDSAP).
 Maharashtra: 2023, 2024, 2025 (to 29 July) and 2026 (to 20 March), 540,420 calls. A sample of 30,000
 rows is indexed. Weather, price and scheme calls, incomplete calls, repeated call IDs, referral only
 answers and very long answers were left out by keyword rules.
+
+The source answers contain mobile numbers and personal email addresses. These are masked in the
+shipped data (`backend/scripts/redact.py`), and one answer that was only a list of private people is
+removed. Otherwise answers are unchanged. Run that script again after rebuilding the index.
 
 ## Limits
 

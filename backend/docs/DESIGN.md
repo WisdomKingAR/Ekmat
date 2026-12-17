@@ -3,7 +3,7 @@
 ## Requirements
 - Search by meaning across Marathi, Hindi, English; group agreeing answers; abstain when unsure.
 - One model (Param 2 Embedding), no generated text, no stored personal data.
-- Two people, 24 hours, one small server. Expected index 20,000 to 50,000 rows (not yet decided).
+- Two people, 24 hours, one small server. The shipped index holds 30,000 rows.
 
 ## Flow
 ```text

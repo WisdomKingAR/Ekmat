@@ -18,9 +18,9 @@ Not verified. Each says how to confirm it.
 | Stale means last year 2020 or earlier | Product choice |
 
 ## Known weak points
-- A unique answer given once never forms a group, so it returns no_match.
+- An answer given only once is shown with a count of one, so there is little agreement to report.
 - Label candidates come from plain top 10 search, which can favour the baseline.
 - Baseline ignores the profile, so product versus baseline includes the profile effect.
-- Queries that should find nothing are not measured.
+- Refusal is measured on 14 test questions only.
 - Evaluation sweep runtime on a large index is not measured.
-- How the index files reach the server is not decided: they are not in git.
+- The deployed index is committed in `backend/deploy/index`.
