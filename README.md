@@ -28,6 +28,12 @@ question, and a new short problem such as "weed control" borrows only its crop. 
 two texts and Param 2 embeds the result. Replies are stored answers or fixed sentences written by the
 team. Follow ups are not part of the measured results.
 
+**Pesticide warnings.** Some old answers name pesticides that India now bans or restricts. Such a card
+carries a warning, and for a banned one the dose is not highlighted. The list is from CIB&RC,
+[updated 31 October 2026](https://ppqs.gov.in/divisions/cib-rc/registered-products). By name matching,
+about 300 of the 50,000 stored answers mention a banned one and about 200 more a restricted one. The
+matching can miss spellings, so no warning does not mean safe.
+
 **Reading help.** The chat's own words follow the language you type in. Each answer card tidies
 greetings and stray dates (the original is one tap away) and lists chemical names and amounts found
 by plain pattern matching. Those key facts are not measured and can miss things, so read the answer.

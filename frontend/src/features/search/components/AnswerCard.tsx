@@ -5,7 +5,9 @@ import { getStrings } from "../../../i18n/strings";
 import { useLang } from "../../../i18n/useLang";
 import type { AnswerGroup } from "../types";
 import { keyFacts, methods, tidy } from "../facts";
+import { hazards } from "../safety";
 import { AnswerText } from "./AnswerText";
+import { HazardNote } from "./HazardNote";
 
 interface AnswerCardProps {
   group: AnswerGroup;
@@ -22,6 +24,9 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
   const shown = original ? answerText : clean;
   const facts = keyFacts(clean, lang);
   const how = methods(clean, lang);
+  const found = hazards(answerText, crop);
+  // A dose of a banned pesticide is never pulled out in large type.
+  const banned = found.some((h) => h.level === "banned");
   const districts = group.districts.slice(0, 2).map((d) => displayName(d, lang));
   const meta = [
     crop && displayName(crop, lang).replace(/\s*\(.*\)/, ""),
@@ -54,7 +59,9 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
         )}
       </header>
 
-      {rows.length > 0 && (
+      <HazardNote found={found} />
+
+      {!banned && rows.length > 0 && (
         <section className="border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 sm:px-5">
           <h4 className="text-sm font-bold text-[var(--text)] mb-2">{UI[lang].named}</h4>
           <dl className="space-y-2">

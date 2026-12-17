@@ -14,6 +14,9 @@
   --success: #2F6B2F;
   --border: #EADDBF;
   --answer-bg: #EEF4EC;
+  --danger: #9B1C1C;
+  --danger-bg: #FDECEC;
+  --caution-bg: #FBEFC9;
 }
 
 .dark {
@@ -27,6 +30,9 @@
   --success: #6FAE5F;
   --border: #3A3220;
   --answer-bg: #1A2418;
+  --danger: #FF9E9E;
+  --danger-bg: #2A1111;
+  --caution-bg: #2B2208;
 }
 
 button:focus-visible,
