@@ -2,6 +2,12 @@
 
 **Live demo: https://ekmat-lyart.vercel.app**
 
+**Demo video (66 seconds): [watch it here](extra/ekmat-demo.mp4)**
+
+<a href="extra/ekmat-demo.mp4"><img src="extra/demo-poster.jpg" alt="Frame from the demo video: Ekmat warns that phorate is banned, in Marathi, Hindi and English" width="600"></a>
+
+Recorded from the live site, with loading pauses cut. The location shown is simulated.
+
 <img src="docs/screenshot.jpg" alt="Ekmat chat on a phone: a question about fungus on soybean and the stored answer with chemical, amount and method" width="300">
 
 A farmer asks a crop question in Marathi, Hindi or English, in a chat. Ekmat finds the closest past Kisan Call
@@ -173,6 +179,8 @@ The code is under the MIT licence ([LICENSE](LICENSE)). The data keeps its own t
 
 ## Credits
 
+- Demo video music: Sascha Ende, ende.app (CC BY 4.0). Scene transitions from
+  digitalsamba/agent-video-toolkit (MIT).
 - Backend, data, evaluation and deployment: Aaryan Nandkishor Raorane.
 - Frontend design: Tejas Sharad Kute.
 - The farmer picture on the home page is AI generated artwork, not a real person. It is decoration;
