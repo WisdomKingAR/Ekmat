@@ -1,1 +1,14 @@
-{"t_low": 0.68, "t_high": 0.82, "group": 0.90, "margin": 0.04, "source": "manual"}
+{
+  "t_low": 0.6603451371192932,
+  "t_high": 0.8644516468048096,
+  "group": 0.914592981338501,
+  "source": "evaluation",
+  "margin": 0.04,
+  "index": {
+    "rowsSha256": "79ac4dc1cbec703a593f7111d7c0c0f9aa0f072d81601767a3c74b2c0a5f8243",
+    "files": {
+      "questions.npy": "3ad81683632d099c15f361e1cef10b2ad52fc34c6ea7691972accc6be5f98f7a",
+      "answers.npy": "d5d7d8e3f0cd4a14a7073ad51a13097a41fa12df5d440aed5d59300c0642909a"
+    }
+  }
+}

@@ -1,40 +1,40 @@
 ﻿id,lang,query,correct_ids,district_id,crop_id,season,split
-a01,en,How can I control leaf-eating caterpillars in my soybean crop?,,,,,tune
-a10,en,How can I control sucking pests in cotton?,,,,,test
-a16,en,How can I control wilt in pigeon pea?,,,,,tune
-a22,en,How can I manage weeds in sugarcane?,,,,,test
-a26,en,How can I control fall armyworm in maize?,,,,,tune
-a33,en,What should I do about thrips on onion?,,,,,test
-a37,en,How can I control bacterial blight in pomegranate?,,,,,tune
-a03,en,How should I manage weeds in soybean?,,,,,test
-a13,en,Which spray will help my cotton crop grow better?,,,,,tune
-a25,en,How can sugarcane trash be decomposed in the field?,,,,,test
-a29,en,How can I control thrips on chilli plants?,,,,,tune
-a45,en,How can I protect mango fruit from fruit fly?,,,,,test
-a02,mr,सोयाबीनवर खोड अळीसाठी काय फवारावे?,,,,,tune
-a11,mr,कापसाला खताची मात्रा किती द्यावी?,,,,,test
-a17,mr,तुरीच्या शेतातील तण कसे नियंत्रित करावे?,,,,,tune
-a23,mr,उसातील हुमणी अळीचे नियंत्रण कसे करावे?,,,,,test
-a27,mr,मक्यासाठी खताची शिफारस काय आहे?,,,,,tune
-a34,mr,कांद्यातील तण कसे काढावे?,,,,,test
-a04,mr,सोयाबीनला एकरी किती खत द्यावे?,,,,,tune
-a12,mr,कापसातील तण नियंत्रणासाठी कोणती पद्धत चांगली आहे?,,,,,test
-a18,mr,तुरीचे चांगले उत्पादन देणारे वाण कोणते?,,,,,tune
-a35,mr,वांग्यावरील फळ पोखरणाऱ्या अळीचे नियंत्रण कसे करावे?,,,,,test
-a39,mr,हळदीवरील पानावरील ठिपके रोगासाठी काय करावे?,,,,,tune
-a44,mr,हरभऱ्यावरील भुरी रोग कसा नियंत्रित करावा?,,,,,test
-a06,hi,महाराष्ट्र के लिए सोयाबीन की कौन सी किस्में अच्छी हैं?,,,,,tune
-a14,hi,कपास की कौन सी किस्म लगानी चाहिए?,,,,,test
-a20,hi,अरहर में शाखाएँ और फूल बढ़ाने के लिए क्या छिड़कें?,,,,,tune
-a24,hi,गन्ने में लाल सड़न रोग की रोकथाम कैसे करें?,,,,,test
-a30,hi,मिर्च में ड्रिप से कौन सा घुलनशील खाद दें?,,,,,tune
-a36,hi,भिंडी में फुदका और सफेद मक्खी का नियंत्रण कैसे करें?,,,,,test
-a07,hi,बुवाई से पहले सोयाबीन के बीज का उपचार कैसे करें?,,,,,tune
-a15,hi,कपास के खेत से अतिरिक्त पानी कैसे निकालें?,,,,,test
-a32,hi,टमाटर में फूल बढ़ाने के लिए क्या करें?,,,,,tune
-a41,hi,"अदरक के पत्ते पीले क्यों पड़ रहे हैं, कैसे रोकें?",,,,,test
-a42,hi,मूंगफली में उकठा रोग कैसे नियंत्रित करें?,,,,,tune
-a47,hi,केले में ड्रिप से खाद देने का कार्यक्रम क्या है?,,,,,test
+a01,en,How can I control leaf-eating caterpillars in my soybean crop?,e73e7df89064fc04;24ad211d1232a2f2;091f280e7674c022;10dcc1e7a1ade044;ff1f4f962fea46e6;870f61dd2df95a55;327c28272761e14e;3eac41b4129839a0;21cc8da9fd5cc885;ed941683bac911c2,,,,tune
+a10,en,How can I control sucking pests in cotton?,8dcb6aae750196a8;5d6fe3ead525155a;24ce8776368f285f;523fb2941adf79e2;681a8a3ad8e98479;de774844c9dc9c1f;90b503d066cd2e6e;92aeb18eb177e246;19d594fb1f7d949c;872069480bcf5bcc,,,,test
+a16,en,How can I control wilt in pigeon pea?,3ce9accaa5da0bea;e97d7264e2cc939d;30862dbf9de741ac;f558f2f705b2dc1a;72a17a1d20b278c5;1c36879ed09b8bf4;9c015f4ece00cb98,,,,tune
+a22,en,How can I manage weeds in sugarcane?,c4188ee31ff5351b;adb63f2595b02dd5;b812ac1d3458efda;d4b5f0294f7f1174;6dd4f49f6e6aaf26;c22a14f5f1d6deed;fb42f2f93a2ee6e4;a9686122acdb66d0;ead857d76990ff79;d23a039e5edeecb7;6645e2c63890f2e3,,,,test
+a26,en,How can I control fall armyworm in maize?,f5f4b5e52c7a620f;2b4b5616befe3363;4f6f81e7f4084794;36a549c460680020;6c4206f6ba711400;aa13ef85d54a475f;851cf6d57c3e50c4;4ef7425831b33293;f849898e938ce052;4c933eedf817321e,,,,tune
+a33,en,What should I do about thrips on onion?,c5782411ea5a4afa;84785b93614694d7;e399b0fd2906c1b4;e6204b86b2467e61;3a73fbc0d5464801;b960dc3fa0509a37;9e7dd54cf95061e5;8bc75032ec9fa517;aa10877ff8916187;8e7e0e8e86b39a3e,,,,test
+a37,en,How can I control bacterial blight in pomegranate?,2f9b14bfb71015ce;c6d9563a97993818;721360f9f8cfb037;fdefd43880bab3ca;40eeea1b9422a1fb,,,,tune
+a03,en,How should I manage weeds in soybean?,dfe4df375ad7e152;f85b61cbcb9c1c66;eb9fff9ef5ab4f9b;43534bd45153b4c9;35e83b2be0f2e4b6;40ed2ecb692eaf58;2560a2534d2863e4;dcebb96c2720fe3d;ce2a1f2bf18edc25;a1119dc10ce19dc4,,,,test
+a13,en,Which spray will help my cotton crop grow better?,1c0f406598378de0;794853c77279cbd7;0b783c5cba183e41;aea429d58cd94e1f;96b06f1c42032689;eb5e02a42cf965cd;ab2fb47beb4fe80d;68a9176eb3560e5a;3e24b27e9c0d24ad;47e0e7f447d70ef3;4dd21fc9e02969c9;f3c27c465af393d2,,,,tune
+a25,en,How can sugarcane trash be decomposed in the field?,bee7f6826d897260;bfc2963c0e77bd1a;1cf35aaabc3f27d7;6b055569fceb47c7;b7e386fb63ddbb3f;03793e6c9ee76037;c2f65e5825a6b3f5;0b17f68575699933;dcdd33a24f9be3ec;3482e993651d61a4,,,,test
+a29,en,How can I control thrips on chilli plants?,d80e7feccd93efa7;2e04564ebe889f43;b78f05f155e02e9d;7313b7a80b7feee1;685d4894c02ac405;a26f69728085cf0f,,,,tune
+a45,en,How can I protect mango fruit from fruit fly?,f2a08ee22e9c0721;85cc8cd9c190a469,,,,test
+a02,mr,सोयाबीनवर खोड अळीसाठी काय फवारावे?,MISSING,,,,tune
+a11,mr,कापसाला खताची मात्रा किती द्यावी?,579592d9a52e829b;d94fa7f8f269e3bb;980d42add14391d6;1ea41dd45f7d9a9a;5c1e13e076ee72a4;6200b9d3c8d12fb2;d62ab2550b0570ce;1dc83a168325104d;4f5dfba9a21fe1ec;65ad1103b8330e4e;fc2d3da0972c578a;2743db661c89fa5e;4a098b90ad636960,,,,test
+a17,mr,तुरीच्या शेतातील तण कसे नियंत्रित करावे?,42c50796ba20da01;18735a1d89bddb94;a1ee2ae600ba13aa;1dd791765633faaf;b04da03b2ada1b13;f2056ceae49c95cc;69cfe1b95c24a813;049ea165082a70d1,,,,tune
+a23,mr,उसातील हुमणी अळीचे नियंत्रण कसे करावे?,b5fedab4a7bf0f6d;e14422e55426a198;d8b2154a863d58c6;e3bccb0db6f638e3,,,,test
+a27,mr,मक्यासाठी खताची शिफारस काय आहे?,MISSING,,,,tune
+a34,mr,कांद्यातील तण कसे काढावे?,563e749e2ddab209,,,,test
+a04,mr,सोयाबीनला एकरी किती खत द्यावे?,8bbdb87f33fec853;aaaa374c82168a29;243e7c302cb382f4;da2c9945a8c337d7;1b26963712f09d9a;c01ad9575c94a867;b15f65deecb64fef;7f8acced5eddfc6b;3aeb450bad921043,,,,tune
+a12,mr,कापसातील तण नियंत्रणासाठी कोणती पद्धत चांगली आहे?,72181ea453489f9c;280d8943579eaf46;8bbe2bd548fc963a;84f5908dceba4f7b;4d5df0a304bfe55f;255161092bd29bc6;daa42996ceab136f;f8bc361d2400cbd4;a76a14119cef210a;c5ae3e99ffecdce6,,,,test
+a18,mr,तुरीचे चांगले उत्पादन देणारे वाण कोणते?,fc1fb8b44d81303d;8b3b03306f8b894f;f46394f07dfb69a8;68b50d578f2c6273;0f58a1c1db591594;5ef13c1625150e98;ebef02224c838f60;add8dc9122d3c839;2ce4bb4560eae3a7;89ee2a4e036fce9a;e4f756423ba72957,,,,tune
+a35,mr,वांग्यावरील फळ पोखरणाऱ्या अळीचे नियंत्रण कसे करावे?,9a92b5abc8cdf023;52d8159a9c71264a;85ed55e378c94e71;49bca6193f77d309,,,,test
+a39,mr,हळदीवरील पानावरील ठिपके रोगासाठी काय करावे?,a2b8c958c69f8474;2150757a736fbfa6;7aba9765c187c6be;ac10616ca5e36d4b,,,,tune
+a44,mr,हरभऱ्यावरील भुरी रोग कसा नियंत्रित करावा?,e68e4d99847a2089;d688f6dee37649bb;4d8e606842221be2;70df1e7f9981515c;86e1a44de2a90992;7e56cc204f053b44;78f22ae3894f9f42,,,,test
+a06,hi,महाराष्ट्र के लिए सोयाबीन की कौन सी किस्में अच्छी हैं?,e045d3228ac5bd71;2e3e81a0fc57d306;0fc17ab0bf5d13e6;4e8bf092c0b46bd0;1a6f46200770ed5e;9db011578d05af38;40c31f981e527ade;c250d3befab4ca1a;8ec430cedb11b67d;de70a00b36f7afd4,,,,tune
+a14,hi,कपास की कौन सी किस्म लगानी चाहिए?,add8dc9122d3c839;2059bde66d32e7a7;8503a86f6bcf2c4e;a77ebfb06403d79a;03d6de6b309e8fe4;de163af7bad4f510;41346e9243b9e2ac;288f5ca5b9cbac9a;2765fff25162bbab;c3489dd790779874,,,,test
+a20,hi,अरहर में शाखाएँ और फूल बढ़ाने के लिए क्या छिड़कें?,c0aa2b44777fbe35;5f9f46f3279aea1f;c6a5c51fe9e8a623;bdaeee46812a3a7a,,,,tune
+a24,hi,गन्ने में लाल सड़न रोग की रोकथाम कैसे करें?,11df41d2435ba8b3;0dfd0b051e5905a0,,,,test
+a30,hi,मिर्च में ड्रिप से कौन सा घुलनशील खाद दें?,d308a28f5a445f19,,,,tune
+a36,hi,भिंडी में फुदका और सफेद मक्खी का नियंत्रण कैसे करें?,981fce3b4b0b94f0;9b20a72edd22920c;75aafbcd33b3e9f5,,,,test
+a07,hi,बुवाई से पहले सोयाबीन के बीज का उपचार कैसे करें?,MISSING,,,,tune
+a15,hi,कपास के खेत से अतिरिक्त पानी कैसे निकालें?,633f4bc31acbecf9;10f075645fc45474;d0c1ccffd9b5f8e9;0c14594f556afe82,,,,test
+a32,hi,टमाटर में फूल बढ़ाने के लिए क्या करें?,833eb12b47528908;5bef90fbbd125b30;865d90f76e4430b1;3e130a524e3040c8;c36ca39bdf9c2362;971accb981fda087;d6c6197474c6075a;af59d18ac000ee39;66ffffd43909800c;05e8b8fca7871fd4,,,,tune
+a41,hi,"अदरक के पत्ते पीले क्यों पड़ रहे हैं, कैसे रोकें?",4eb1a3e74cc5374c;fd45703dcb29b06f,,,,test
+a42,hi,मूंगफली में उकठा रोग कैसे नियंत्रित करें?,d7aa8835fcd2b6cd;0de7cde20f822e1d;920e1b246fe3fed1;c09915ba051416ea,,,,tune
+a47,hi,केले में ड्रिप से खाद देने का कार्यक्रम क्या है?,11cedf2589c456e9;ecbfba2f9c77cf0c,,,,test
 r01,en,Where can I check today's mandi price for my produce?,NONE,,,,tune
 r02,en,How do I register on e-NAM to sell my crop online?,NONE,,,,test
 r03,en,What is this season's minimum support price for tur?,NONE,,,,tune

@@ -1,0 +1,139 @@
+{
+  "generatedAt": "2026-12-17T04:11:02Z",
+  "sets": [
+    {
+      "id": "gold",
+      "name": "Team questions, AI assisted, labelled by hand (test split)",
+      "size": 18,
+      "byLang": [
+        {
+          "lang": "mr",
+          "n": 6,
+          "baselineTop1": 0.5,
+          "productTop1": 1.0,
+          "baselineTop3": 0.5,
+          "productTop3": 1.0
+        },
+        {
+          "lang": "hi",
+          "n": 6,
+          "baselineTop1": 0.6667,
+          "productTop1": 0.6667,
+          "baselineTop3": 0.8333,
+          "productTop3": 0.8333
+        },
+        {
+          "lang": "en",
+          "n": 6,
+          "baselineTop1": 0.8333,
+          "productTop1": 0.8333,
+          "baselineTop3": 1.0,
+          "productTop3": 1.0
+        }
+      ]
+    }
+  ],
+  "curve": [
+    {
+      "threshold": 0.5896,
+      "coverage": 1.0,
+      "accuracyWhenAnswered": 0.8333
+    },
+    {
+      "threshold": 0.6603,
+      "coverage": 1.0,
+      "accuracyWhenAnswered": 0.8333
+    },
+    {
+      "threshold": 0.7031,
+      "coverage": 1.0,
+      "accuracyWhenAnswered": 0.7778
+    },
+    {
+      "threshold": 0.7495,
+      "coverage": 0.8889,
+      "accuracyWhenAnswered": 0.875
+    },
+    {
+      "threshold": 0.7785,
+      "coverage": 0.6111,
+      "accuracyWhenAnswered": 0.9091
+    },
+    {
+      "threshold": 0.8019,
+      "coverage": 0.4444,
+      "accuracyWhenAnswered": 0.875
+    },
+    {
+      "threshold": 0.8501,
+      "coverage": 0.1111,
+      "accuracyWhenAnswered": 1.0
+    },
+    {
+      "threshold": 0.8729,
+      "coverage": 0.0,
+      "accuracyWhenAnswered": null
+    }
+  ],
+  "ablations": [
+    {
+      "name": "Query instruction on versus off (retrieval only)",
+      "metric": "top1",
+      "a": 0.6667,
+      "b": 0.6667
+    },
+    {
+      "name": "Number guard on versus off",
+      "metric": "top1",
+      "a": 0.8333,
+      "b": 0.7778
+    },
+    {
+      "name": "With versus without profile",
+      "metric": "top1",
+      "a": null,
+      "b": null
+    },
+    {
+      "name": "512 versus 1024 dimensions, retrieval only",
+      "metric": "top1",
+      "a": 0.5,
+      "b": 0.6667
+    },
+    {
+      "name": "Out of scope questions refused, with versus without the keyword rule",
+      "metric": "share",
+      "a": 1.0,
+      "b": 0.3571
+    }
+  ],
+  "failures": [
+    {
+      "query": "How can I protect mango fruit from fruit fly?",
+      "lang": "en",
+      "reason": "Correct row was ranked 2 or 3, not first",
+      "shown": "आंबा मोहोर संरक्षण:- नवीन पालवी येतेवेळी डेसीस २.८ - 9 मिलि, मोहोर येतेवेळी कराटे ६ मिली, १५ दिवसांनी कॉन्फिडोर ३ मिली, १५ दिवसांनी अक्टरा १ ग्राम, १५ दिवसांनी रोगर १० मिली किंवा कराटे ६ मिली/ १० लिटर पाण्यातून फवारावे."
+    },
+    {
+      "query": "गन्ने में लाल सड़न रोग की रोकथाम कैसे करें?",
+      "lang": "hi",
+      "reason": "Correct row was ranked 2 or 3, not first",
+      "shown": "रोको १५ ग्रॅम /१५ लिटर पाण्यामध्ये घेऊन फवारणी करावी (थियोफिनेट मिथाईल ७० % WDG)  बायोस्टॅड \n\nकिंव्हा\n  \n.­साफ ३० ग्रॅम / १५ लिटर पाण्यामध्ये घेऊन फवारणी करावी ( कार्बेन्डाझिम १२ % + मॅन्कोझेब ६३ % ) युपीएल \n\nया दोन बुरशीनाशकांपैकी एका बुरशीनाशकाचे आळणी करून घ्यावी पाठाच्या पाण्यामध्ये पंपाने हे बुरशीनाशक सोडावे यांनी आपल्या ऊस पिकांमधील तांबेरा रोगाचे नियंत्रण होईल धन्यवाद"
+    },
+    {
+      "query": "केले में ड्रिप से खाद देने का कार्यक्रम क्या है?",
+      "lang": "hi",
+      "reason": "None of the top 3 groups is a labelled correct row",
+      "shown": "शेतकरी साहेब, कलिंगड पिकात ३५ ते ४५ दिवसांदरम्यान अधिक फुलोरा व फळधारणेसाठी-१२ ६१ ०० खत ३ किलो + कॅल्सीबोर हे सूक्ष्म अन्नद्रव्य २५० ग्राम हे २०० लिटर पाण्यामध्ये प्रति एकरी आळवणी / ठिबकद्वारे द्यावे. धन्यवाद..!\n"
+    }
+  ],
+  "scale": {
+    "rowsIndexed": 30000,
+    "totalRowsAvailable": 540420,
+    "vectorDim": 1024,
+    "indexSizeMb": 135.739,
+    "searchP50Ms": 9.844,
+    "searchP95Ms": 72.18,
+    "estHoursToEmbedAll": 12.094981562351013
+  }
+}
