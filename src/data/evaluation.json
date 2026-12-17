@@ -1,0 +1,15 @@
+{
+  "languages": [
+    { "language": "Marathi", "accuracy": null, "answered": null },
+    { "language": "Hindi", "accuracy": null, "answered": null },
+    { "language": "English", "accuracy": null, "answered": null }
+  ],
+  "ablations": [
+    { "method": "Baseline (no grouping)", "accuracy": null },
+    { "method": "+ Grouping", "accuracy": null }
+  ],
+  "feasibility": {
+    "deployment": null,
+    "scalability": null
+  }
+}
