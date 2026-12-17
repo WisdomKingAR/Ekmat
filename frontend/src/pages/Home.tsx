@@ -94,8 +94,8 @@ export function Home({ dark }: HomeProps) {
 
           <ExampleQuestions onPick={goToSearch} onDark />
 
-          <div className="flex flex-wrap items-center gap-6 pt-2 text-[#F3E9D2]">
-            <div className="flex items-center gap-2.5 pr-6 border-r border-[#F3E9D2]/25">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-6 pt-2 text-[#F3E9D2]">
+            <div className="flex items-center gap-2.5 sm:pr-6 sm:border-r sm:border-[#F3E9D2]/25">
               <Database className="w-5 h-5 text-[#E9BC55] shrink-0" aria-hidden="true" />
               <span lang={lang} className="text-sm font-medium leading-snug">
                 {s.home.features[0][0]}
@@ -104,7 +104,7 @@ export function Home({ dark }: HomeProps) {
               </span>
             </div>
 
-            <div className="flex items-center gap-2.5 pr-6 border-r border-[#F3E9D2]/25">
+            <div className="flex items-center gap-2.5 sm:pr-6 sm:border-r sm:border-[#F3E9D2]/25">
               <ShieldCheck className="w-5 h-5 text-[#E9BC55] shrink-0" aria-hidden="true" />
               <span lang={lang} className="text-sm font-medium leading-snug">
                 {s.home.features[1][0]}
