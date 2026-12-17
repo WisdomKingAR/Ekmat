@@ -13,6 +13,7 @@
   --accent: #E9B949;
   --success: #2F6B2F;
   --border: #EADDBF;
+  --answer-bg: #EEF4EC;
 }
 
 .dark {
@@ -25,6 +26,13 @@
   --accent: #E9BC55;
   --success: #6FAE5F;
   --border: #3A3220;
+  --answer-bg: #1A2418;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--success);
+  outline-offset: 2px;
 }
 
 body {

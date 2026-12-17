@@ -4,7 +4,7 @@ import { UI, displayName } from "../../../i18n/names";
 import { getStrings } from "../../../i18n/strings";
 import { useLang } from "../../../i18n/useLang";
 import type { AnswerGroup } from "../types";
-import { keyFacts, tidy } from "../facts";
+import { keyFacts, methods, tidy } from "../facts";
 import { AnswerText } from "./AnswerText";
 
 interface AnswerCardProps {
@@ -21,67 +21,81 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
   const clean = tidy(answerText) || answerText;
   const shown = original ? answerText : clean;
   const facts = keyFacts(clean, lang);
-  const hasFacts = facts.names.length > 0 || facts.amounts.length > 0;
+  const how = methods(clean, lang);
   const districts = group.districts.slice(0, 2).map((d) => displayName(d, lang));
   const meta = [
-    crop && displayName(crop, lang),
+    crop && displayName(crop, lang).replace(/\s*\(.*\)/, ""),
     s.search.years(group.yearFirst, group.yearLast),
-    districts.join(", "),
+    ...districts,
   ].filter(Boolean);
+  const rows = [
+    { label: UI[lang].chemicals, values: facts.names, english: true },
+    { label: UI[lang].amounts, values: facts.amounts, english: false },
+    { label: UI[lang].how, values: how, english: false },
+  ].filter((row) => row.values.length > 0);
 
   return (
     <article
       lang={lang}
-      className={`rounded-xl border p-4 sm:p-5 space-y-3 ${
-        isTop ? "border-[var(--success)] border-2 bg-[#EEF4EC] dark:bg-[#1A2418]" : "border-[var(--border)] bg-[var(--card)]"
+      className={`rounded-xl border overflow-hidden ${
+        isTop ? "border-[var(--success)] border-2 bg-[var(--answer-bg)]" : "border-[var(--border)] bg-[var(--card)]"
       }`}
     >
-      {(isTop || group.size > 1 || group.stale) && (
-        <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-          {isTop && <span className="text-[var(--text)] text-sm">{UI[lang].best}</span>}
-          {group.size > 1 && (
-            <span className="px-2.5 py-1 rounded-md bg-[var(--success)] text-white">{s.search.count(group.size)}</span>
-          )}
-          {group.stale && <span className="px-2.5 py-1 rounded-md bg-red-700 text-white">{s.search.old}</span>}
+      <header className="px-4 pt-4 pb-3 sm:px-5 space-y-1">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          {isTop && <h3 className="text-base font-bold text-[var(--text)]">{UI[lang].best}</h3>}
+          {group.size > 1 && <span className="text-sm font-semibold text-[var(--success)]">{s.search.count(group.size)}</span>}
+          {group.stale && <span className="px-2 py-0.5 rounded-md bg-red-700 text-white text-xs font-bold">{s.search.old}</span>}
         </div>
+        {queryText && (
+          <p className="text-sm text-[var(--text-muted)] break-words">
+            {UI[lang].askedFor}: {tidy(queryText)}
+          </p>
+        )}
+      </header>
+
+      {rows.length > 0 && (
+        <section className="border-t border-[var(--border)] bg-[var(--card)] px-4 py-3 sm:px-5">
+          <h4 className="text-sm font-bold text-[var(--text)] mb-2">{UI[lang].named}</h4>
+          <dl className="space-y-2">
+            {rows.map((row) => (
+              <div key={row.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] sm:grid-cols-[9rem_minmax(0,1fr)] gap-3 items-baseline">
+                <dt className="text-sm text-[var(--text-muted)]">{row.label}</dt>
+                <dd lang={row.english ? "en" : lang} className="text-lg font-bold leading-snug text-[var(--text)] break-words">
+                  {row.values.map((value) => (
+                    <span key={value} className="block">{value}</span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {facts.names.some((n) => n.startsWith("NPK")) && <p className="mt-2 text-xs text-[var(--text-muted)]">{UI[lang].npk}</p>}
+          <p className="mt-2 text-xs text-[var(--text-muted)]">{UI[lang].check}</p>
+        </section>
       )}
-      {queryText && (
-        <p className="text-sm text-[var(--text)] break-words">
-          <span className="font-bold">{UI[lang].askedFor}:</span> {tidy(queryText)}
-        </p>
-      )}
-      {hasFacts && (
-        <div className="rounded-lg bg-[var(--card)] border border-[var(--border)] p-3 text-sm text-[var(--text)] space-y-1">
-          <p className="font-bold">{UI[lang].facts}</p>
-          {facts.names.length > 0 && (
-            <p>
-              {UI[lang].chemicals}: <strong lang="en">{facts.names.join(", ")}</strong>
-            </p>
-          )}
-          {facts.amounts.length > 0 && (
-            <p>
-              {UI[lang].amounts}: <strong>{facts.amounts.join(", ")}</strong>
-            </p>
-          )}
-          {facts.names.some((n) => n.startsWith("NPK")) && <p className="text-xs">{UI[lang].npk}</p>}
-          <p className="text-xs text-[var(--text-muted)]">{UI[lang].check}</p>
-        </div>
-      )}
-      {answerLang === "mr" && lang !== "mr" && <p className="text-xs font-bold text-[var(--text-muted)]">{UI[lang].inMarathi}</p>}
-      <ExpandableText
-        key={String(original)}
-        text={shown}
-        textLang={textLang}
-        className={`leading-relaxed text-[var(--text)] ${isTop ? "text-lg" : "text-base"}`}
-      >
-        {original ? <span className="whitespace-pre-wrap">{answerText}</span> : <AnswerText text={clean} />}
-      </ExpandableText>
-      {clean !== answerText.trim() && (
-        <button type="button" onClick={() => setOriginal((v) => !v)} className="text-xs underline text-[var(--text-muted)] cursor-pointer">
-          {original ? UI[lang].tidy : UI[lang].original}
-        </button>
-      )}
-      <p className="text-xs text-[var(--text-muted)] break-words">{meta.join(" · ")}</p>
+
+      <section className="border-t border-[var(--border)] px-4 py-3 sm:px-5 space-y-2">
+        <h4 className="text-sm font-bold text-[var(--text)]">
+          {answerLang === "mr" && lang !== "mr" ? UI[lang].inMarathi : UI[lang].advisor}
+        </h4>
+        <ExpandableText
+          key={String(original)}
+          text={shown}
+          textLang={textLang}
+          className={`leading-relaxed text-[var(--text)] ${isTop ? "text-lg" : "text-base"}`}
+        >
+          {original ? <span className="whitespace-pre-wrap">{answerText}</span> : <AnswerText text={clean} />}
+        </ExpandableText>
+      </section>
+
+      <footer className="border-t border-[var(--border)] px-4 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <p className="text-xs text-[var(--text-muted)] break-words">{meta.join(", ")}</p>
+        {clean !== answerText.trim() && (
+          <button type="button" onClick={() => setOriginal((v) => !v)} className="text-xs underline underline-offset-4 py-1 text-[var(--text-muted)] cursor-pointer">
+            {original ? UI[lang].tidy : UI[lang].original}
+          </button>
+        )}
+      </footer>
     </article>
   );
 }

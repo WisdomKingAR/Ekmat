@@ -113,6 +113,18 @@ export function keyFacts(text: string, lang: Lang): { names: string[]; amounts: 
   return { names: names.slice(0, 4), amounts: amounts.slice(0, 4) };
 }
 
+// How to apply, only when the answer says it in words. A "do not" anywhere in the answer hides it.
+const METHODS: [RegExp, Record<Lang, string>][] = [
+  [/फवार|छिड़?काव|\bspray/i, { mr: "फवारणी", hi: "छिड़काव", en: "Spray on the crop" }],
+  [/आळवणी|ड्रे[ंन]चिंग|\bdrench/i, { mr: "आळवणी", hi: "जड़ों में डालना (ड्रेंचिंग)", en: "Pour at the roots (drench)" }],
+  [/बीज ?प्रक्रिया|बीज ?उपचार|seed treatment/i, { mr: "बीजप्रक्रिया", hi: "बीज उपचार", en: "Treat the seed" }],
+];
+const DO_NOT = /करू नये|करू नका|करु नये|न करें|नहीं करें|do not|don't/i;
+
+export function methods(text: string, lang: Lang): string[] {
+  return DO_NOT.test(text) ? [] : METHODS.filter(([rx]) => rx.test(text)).map(([, label]) => label[lang]);
+}
+
 /** Language of what was typed, so the reply's own words match it. */
 export function typedLang(text: string, fallback: Lang): Lang {
   if (!/[ऀ-ॿ]/.test(text)) return /[a-z]{2}/i.test(text) ? "en" : fallback;

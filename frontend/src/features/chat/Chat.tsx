@@ -40,13 +40,14 @@ export function Chat() {
   const [text, setText] = useState("");
   const { hash, key } = useLocation();
   const navigate = useNavigate();
-  const end = useRef<HTMLDivElement>(null);
+  const latest = useRef<HTMLDivElement>(null);
   const handled = useRef("");
   const busy = turns.some((t) => t.reply.phase === "loading");
 
   useEffect(() => {
     saved = turns;
-    end.current?.scrollIntoView({ block: "end", behavior: "smooth" });
+    // Start of the newest exchange, so a long answer is read from the top.
+    latest.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, [turns]);
 
   function setReply(id: number, reply: Reply, request?: SearchRequest) {
@@ -115,8 +116,8 @@ export function Chat() {
           {s.search.banner}
         </p>
         {turns.length === 0 && <ExampleQuestions onPick={send} />}
-        {turns.map((turn) => (
-          <div key={turn.id} className="space-y-3">
+        {turns.map((turn, i) => (
+          <div key={turn.id} ref={i === turns.length - 1 ? latest : undefined} className="space-y-3 scroll-mt-20">
             <div className="flex justify-end">
               <p className="max-w-[85%] break-words rounded-2xl rounded-br-sm bg-[#2F6B2F] text-white px-4 py-2.5 text-base">
                 {turn.text}
@@ -127,7 +128,6 @@ export function Chat() {
             </LangOverride>
           </div>
         ))}
-        <div ref={end} />
       </div>
 
       <form

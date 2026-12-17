@@ -6,6 +6,9 @@ const QUANTITY = new RegExp(`(${NUM}\\s*${UNIT}(?:\\s*/\\s*${NUM}\\s*${UNIT})?)`
 
 function lines(text: string): string[] {
   return text
+    // New line at a sentence end, a semicolon, or before an alternative. Only breaks move, never words.
+    .replace(/([।;])\s*/g, "$1\n")
+    .replace(/(?<![0-9०-९])\s+(?=(?:किंवा|अथवा)\s)/g, "\n")
     .split("\n")
     .map((line) => line.replace(/[\t ]+/g, " ").replace(/ {2,}/g, " ").replace(/^\s*(?:⦁|•|-{1,})\s*/, "").trim())
     .filter(Boolean);
@@ -15,7 +18,7 @@ export function AnswerText({ text }: { text: string }) {
   return (
     <>
       {lines(text).map((line, i) => (
-        <span key={i} className="block mb-1.5 last:mb-0">
+        <span key={i} className="block mb-2 last:mb-0">
           {line.split(QUANTITY).map((part, j) =>
             j % 2 === 1 ? <strong key={j} className="font-bold">{part}</strong> : part,
           )}
