@@ -16,11 +16,14 @@ const GRADES = [
   return { rx, label: `NPK ${grade.replace(/ /g, ":")}` };
 });
 
+// Some answers type the vowel as two characters (अ followed by ॅ or ॉ), which shows a dotted circle.
+const joinVowels = (text: string) => text.replace(/\u0905\u0945/g, "\u0972").replace(/\u0905\u0949/g, "\u0911");
+
 const labelGrades = (text: string) => GRADES.reduce((out, { rx, label }) => out.replace(rx, label), text);
 
 /** Removes greetings, sign offs, date stamps and masked contacts. Advice words are not touched. */
 export function tidy(text: string): string {
-  return labelGrades(text)
+  return labelGrades(joinVowels(text))
     .split("\n")
     .map((line) =>
       line
