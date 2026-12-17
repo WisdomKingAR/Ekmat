@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:22:52Z",
+  "generatedAt": "2026-12-17T07:54:05Z",
   "sets": [
     {
       "id": "gold",
@@ -18,7 +18,7 @@
           "lang": "hi",
           "n": 6,
           "baselineTop1": 0.6667,
-          "productTop1": 0.6667,
+          "productTop1": 0.8333,
           "baselineTop3": 0.8333,
           "productTop3": 1.0
         },
@@ -37,17 +37,17 @@
     {
       "threshold": 0.5896,
       "coverage": 1.0,
-      "accuracyWhenAnswered": 0.8333
+      "accuracyWhenAnswered": 0.8889
     },
     {
       "threshold": 0.6603,
       "coverage": 0.9444,
-      "accuracyWhenAnswered": 0.8824
+      "accuracyWhenAnswered": 0.9412
     },
     {
-      "threshold": 0.7032,
+      "threshold": 0.7031,
       "coverage": 0.9444,
-      "accuracyWhenAnswered": 0.8235
+      "accuracyWhenAnswered": 0.8824
     },
     {
       "threshold": 0.7499,
@@ -55,7 +55,7 @@
       "accuracyWhenAnswered": 1.0
     },
     {
-      "threshold": 0.7848,
+      "threshold": 0.7844,
       "coverage": 0.6111,
       "accuracyWhenAnswered": 0.8182
     },
@@ -65,12 +65,12 @@
       "accuracyWhenAnswered": 0.7778
     },
     {
-      "threshold": 0.853,
+      "threshold": 0.8531,
       "coverage": 0.1667,
       "accuracyWhenAnswered": 1.0
     },
     {
-      "threshold": 0.8729,
+      "threshold": 0.8726,
       "coverage": 0.0,
       "accuracyWhenAnswered": null
     }
@@ -85,7 +85,7 @@
     {
       "name": "Number guard on versus off",
       "metric": "top1",
-      "a": 0.8333,
+      "a": 0.8889,
       "b": 0.7778
     },
     {
@@ -110,7 +110,7 @@
       "name": "Keyword search (BM25) versus Ekmat",
       "metric": "top1",
       "a": 0.1111111111111111,
-      "b": 0.8333333333333334
+      "b": 0.8888888888888888
     },
     {
       "name": "Keyword search (BM25) versus Ekmat",
@@ -131,12 +131,6 @@
       "lang": "hi",
       "reason": "Correct row was ranked 2 or 3, not first",
       "shown": "शेतकरी साहेब, पिकातील मावा, तुडतुडा, पांढरी माशी, फुलकिडे या रसशोषक किडींच्या नियंत्रणासाठी- \nActra अॅक्टरा (थायोमिथॉक्सम २५%) हे कीटकनाशक ५ ते ८ ग्रॅम प्रति १५ लिटर पाण्यामध्ये घेऊन फवारणी करावी. धन्यवाद..!       "
-    },
-    {
-      "query": "अदरक के पत्ते पीले क्यों पड़ रहे हैं, कैसे रोकें?",
-      "lang": "hi",
-      "reason": "Correct row was ranked 2 or 3, not first",
-      "shown": "काकडी फवारणी -12:61:00 - 60 ग्रॅम + सुक्ष्म अन्नद्रव्ये - 30 मिली /१५ लिटर पाण्यामध्ये घेऊन फवारणी करावी\n"
     }
   ],
   "scale": {
@@ -144,8 +138,8 @@
     "totalRowsAvailable": 540420,
     "vectorDim": 1024,
     "indexSizeMb": 225.954,
-    "searchP50Ms": 23.119,
-    "searchP95Ms": 197.909,
+    "searchP50Ms": 21.03,
+    "searchP95Ms": 65.082,
     "estHoursToEmbedAll": 12.094981562351013
   }
 }

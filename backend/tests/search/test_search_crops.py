@@ -7,14 +7,27 @@ from app.features.search.crops import named_crops
     ("कांद्यावरील थ्रिप्स साठी काय फवारावे", ("onion",)),
     ("How can I control thrips on onion?", ("onion",)),
     ("कापूस पाते गळ", ("cotton",)),
-    ("सोयाबीन में पत्ते पीले पड़ रहे हैं", ("soybean",)),
+    ("सोयाबीन में पत्ते पीले पड़ रहे हैं", ("soybean", "soyabean")),
     ("ऊस पिकाला खत", ("sugarcane",)),
     ("भुईमूग वरील मावा", ("groundnut",)),
+    ("अद्रक पिकाची पाने पिवळी पडत आहेत", ("ginger",)),
+    ("आले पिकावरील करपा", ("ginger",)),
+    ("तीळ पिकातील तण नियंत्रण", ("sesame",)),
+    ("काकडीवरील भुरी", ("cucumber",)),
+    ("कोथिंबीरीतील तण", ("coriander",)),
+    ("बाजरा में खाद", ("pearl millet", "bajra")),
+    ("झेंडूवरील अळी", ("marigold",)),
+    ("पेरू बागेतील फळमाशी", ("guava",)),
+    ("सीताफळावरील पिठ्या ढेकूण", ("custard apple",)),
+    ("लहसुन में खरपतवार", ("garlic",)),
+    ("How to control blight in potato?", ("potato",)),
 ])
 def test_named(query, expected):
     assert named_crops(query) == expected
 
 
-@pytest.mark.parametrize("query", ["पाऊस कधी पडेल", "फवारणी केली आहे, काय करावे", "रचना कशी असावी", "how to control aphids"])
+@pytest.mark.parametrize("query", ["पाऊस कधी पडेल", "फवारणी केली आहे, काय करावे", "रचना कशी असावी", "how to control aphids",
+                                   "रोग आले आहे काय करावे", "पानावर अळ्या आल्या आहेत", "गुलाबी बोंड अळी",
+                                   "पेरून एक महिना झाला", "गाजर गवत कसे काढावे", "धन्यवाद", "until the harvest"])
 def test_no_crop_in_ordinary_words(query):
     assert named_crops(query) == ()

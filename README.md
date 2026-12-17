@@ -44,10 +44,10 @@ Languages tested: Marathi, Hindi, English. Stored answers are mostly Marathi and
 
 ## Results
 
-Test split, 18 farming questions. The first answer was for the right crop and problem in **15 of 18**
+Test split, 18 farming questions. The first answer was for the right crop and problem in **16 of 18**
 (Param 2 nearest match alone: 11 of 18, plain keyword search: 2 of 18). A right one was in the top three in **17 of 18**. All **14**
-out of scope questions were refused. In 2 of the 15, Ekmat first asks one narrowing question.
-The problem matching rule was added after seeing wrong answers, so this figure is likely optimistic. The set is small and was not judged by a farming expert: read
+out of scope questions were refused. In 2 of the 16, Ekmat first asks one narrowing question.
+The problem matching rule and a wider crop list were added after seeing wrong answers, so this figure is likely optimistic. The set is small and was not judged by a farming expert: read
 [`evaluation/`](evaluation/README.md) before quoting these.
 
 ## Every model call
@@ -122,7 +122,7 @@ removed. Otherwise answers are unchanged. Run that script again after rebuilding
 
 - Old advisor answers can be out of date or wrong. Check a dose before using it.
 - Maharashtra only. The source has no season values, so there is no season filter.
-- The crop rule knows about 25 crops, matched by name.
+- The crop rule knows about 60 crops, matched by name. Other crops and other spellings are not filtered.
 - Romanised Hindi or Marathi is treated as English.
 - One farmer interview informed the design.
 
