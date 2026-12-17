@@ -38,6 +38,15 @@ list of banned and restricted pesticides updated 31 October 2026 (ppqs.gov.in). 
 about 300 of the 50,000 stored answers mention a banned one. Matching can miss spellings, so no
 warning does not mean safe.
 
+**When the question is thin.** A question that names no crop is not answered straight away: the app
+asks which crop, with buttons for the ten crops asked about most, or the farmer types another. A
+typed crop name joins the earlier question. This is a fixed rule, no model. If the farmer's own
+question names a banned or restricted pesticide, the warning shows whatever answer was found.
+
+**Known weak spots** from our own stress questions: "without chemicals" is not understood, a question
+about two pests may get an answer for one, a long description of symptoms can match the wrong disease,
+and Marathi typed in English letters is often not matched.
+
 **Spraying safety.** Cards about a pesticide carry short precautions from the Plant Protection
 Directorate's safe use page (ppqs.gov.in) and the 24 hour Poisons Information Centre number at AIIMS,
 1800 116 117.

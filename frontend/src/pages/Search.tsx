@@ -4,6 +4,7 @@ import { UI } from "../i18n/names";
 import { getStrings } from "../i18n/strings";
 import { useLang } from "../i18n/useLang";
 import { AnswerCard } from "../features/search/components/AnswerCard";
+import { AskedHazard } from "../features/search/components/AskedHazard";
 import { EmptyState } from "../features/search/components/EmptyState";
 import { ExampleQuestions } from "../features/search/components/ExampleQuestions";
 import { NarrowQuestion } from "../features/search/components/NarrowQuestion";
@@ -160,6 +161,7 @@ export function Search() {
         {state.phase === "idle" && <ExampleQuestions onPick={handleExample} />}
         {state.phase === "loading" && <Skeleton />}
         {state.phase === "error" && <SearchError error={state.error} onRetry={retry} />}
+        {state.phase === "done" && <AskedHazard question={submitted} crop={state.data.groups[0]?.representative.crop} />}
         {state.phase === "done" && renderResult(state.data)}
       </div>
 

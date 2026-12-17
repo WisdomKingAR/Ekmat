@@ -29,6 +29,7 @@ class SearchService:
     def __init__(self, corpus: Corpus, embedder: Embedder, settings: Settings,
                  thresholds: Thresholds | None):
         self.corpus, self.embedder, self.settings, self.thresholds = corpus, embedder, settings, thresholds
+        self._crops = {r.crop for r in corpus.rows}
         self._tags = np.array([tags(f"{r.question}\n{r.answer}") for r in corpus.rows], dtype=np.int64)
 
     def search(self, request: SearchRequest) -> SearchData:
@@ -114,6 +115,13 @@ class SearchService:
         total = sum(len(c) for c in clusters)
         clusters = clusters[:settings.max_groups]  # a farmer needs a few answers, not thirty
         groups = [self._group(n, [rows[i] for i in c], vectors[c], total) for n, c in enumerate(clusters, 1)]
+
+        # A question naming no crop could be about any of them: ask before showing one as the answer.
+        if scope_rule and not filters["crop_id"] and not named_crops(request.query) and not any(
+                item.attribute == "cropId" for item in request.narrowing):
+            which = narrowing.crop_question(self._crops)
+            if which is not None:
+                return result("needs_question", "low", groups, which)
 
         question = None
         if len(clusters) >= 2 and min(len(c) for c in clusters[:2]) >= settings.min_question_group:

@@ -31,3 +31,18 @@ def test_named(query, expected):
                                    "पेरून एक महिना झाला", "गाजर गवत कसे काढावे", "धन्यवाद", "until the harvest"])
 def test_no_crop_in_ordinary_words(query):
     assert named_crops(query) == ()
+
+
+@pytest.mark.parametrize("query, expected", [
+    ("kapsavar mava aala aahe", ("cotton",)),
+    ("thrip on onian wat to spry", ("onion",)),
+    ("soyabin pivle padle", ("soybean", "soyabean")),
+])
+def test_typed_in_english_letters(query, expected):
+    assert named_crops(query) == expected
+
+
+def test_bare_crop_reply_joins_the_question():
+    from app.features.search.followup import with_context
+    assert with_context("कापूस", "पाने पिवळी पडत आहेत") == "कापूस पाने पिवळी पडत आहेत"
+    assert with_context("कापूस", "सोयाबीन पिवळे पडले") == "कापूस"

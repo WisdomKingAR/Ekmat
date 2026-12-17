@@ -171,7 +171,7 @@ export function methods(text: string, lang: Lang): string[] {
 export function typedLang(text: string, fallback: Lang): Lang {
   if (!/[ऀ-ॿ]/.test(text)) return /[a-z]{2}/i.test(text) ? "en" : fallback;
   const words = text.split(/[^ऀ-ॿ]+/);
-  const mr = words.filter((w) => /^(?:आहे|आहेत|काय|कसे|कसा|कशी|करावे|करावी|करू|मध्ये|साठी|किती|घ्यावे|द्यावे|कधी|कोणते|माझ्या)$/.test(w) || /ळ|वरील|ातील|ावर$|ावरील/.test(w)).length;
+  const mr = words.filter((w) => /^(?:आहे|आहेत|काय|कसे|कसा|कशी|करावे|करावी|करू|फवारू|देऊ|घेऊ|टाकू|मध्ये|साठी|किती|घ्यावे|द्यावे|कधी|कोणते|माझ्या)$/.test(w) || /ळ|वरील|ातील|ावर$|ावरील/.test(w)).length;
   const hi = words.filter((w) => /^(?:है|हैं|क्या|कैसे|में|करें|करे|का|की|के|लिए|नहीं|कौन|कब|कितना|कितनी|और|रहे|रहा|दें|डालें|मेरी|मेरे|पर)$/.test(w)).length;
   if (hi > mr) return "hi";
   if (mr > hi) return "mr";

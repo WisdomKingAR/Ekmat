@@ -9,6 +9,7 @@ import { ApiError } from "../../lib/apiClient";
 import { postSearch } from "../search/api";
 import { typedLang } from "../search/facts";
 import { AnswerCard } from "../search/components/AnswerCard";
+import { AskedHazard } from "../search/components/AskedHazard";
 import { ExampleQuestions } from "../search/components/ExampleQuestions";
 import { NarrowQuestion } from "../search/components/NarrowQuestion";
 import { OfficialLinks } from "../search/components/OfficialLinks";
@@ -125,6 +126,7 @@ export function Chat() {
               </p>
             </div>
             <LangOverride lang={turn.lang}>
+              <AskedHazard question={turn.text} crop={turn.reply.phase === "done" ? turn.reply.data.groups[0]?.representative.crop : undefined} />
               <ReplyView turn={turn} onRetry={(narrowing) => turn.request && fetchReply(turn.id, { ...turn.request, narrowing })} />
             </LangOverride>
           </div>

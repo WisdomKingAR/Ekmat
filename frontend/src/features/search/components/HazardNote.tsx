@@ -45,7 +45,14 @@ const NOTES: Record<string, "mono" | "carbo" | "farm" | "seed"> = {
 /** "थिमेट (Phorate)": the advisor's word first, then the name on the official list. */
 const label = (h: Hazard) => (h.word.toLowerCase() === h.name.split(" ")[0].toLowerCase() ? h.name : `${h.word} (${h.name})`);
 
-export function HazardNote({ found }: { found: Hazard[] }) {
+const ABOUT = {
+  mr: "तुम्ही विचारलेल्या औषधाबद्दल. कृषी अधिकाऱ्यांना विचारा किंवा किसान कॉल सेंटरला फोन करा:",
+  hi: "आपने जिस दवा के बारे में पूछा है। कृषि अधिकारी से पूछें या किसान कॉल सेंटर को फोन करें:",
+  en: "This is about the chemical you asked about. Ask your agriculture officer or call the Kisan Call Centre:",
+};
+
+/** asked: the warning is about the farmer's own question, not about a stored answer. */
+export function HazardNote({ found, asked = false }: { found: Hazard[]; asked?: boolean }) {
   const { lang } = useLang();
   const t = TEXT[lang];
   if (found.length === 0) return null;
@@ -77,7 +84,7 @@ export function HazardNote({ found }: { found: Hazard[] }) {
         </p>
       ))}
       <p>
-        {t.ask}{" "}
+        {asked ? ABOUT[lang] : t.ask}{" "}
         <a href="tel:18001801551" className="font-bold underline underline-offset-4 whitespace-nowrap">
           1800-180-1551
         </a>

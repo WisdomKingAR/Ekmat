@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T07:54:05Z",
+  "generatedAt": "2026-12-17T08:41:57Z",
   "sets": [
     {
       "id": "gold",
@@ -51,18 +51,18 @@
     },
     {
       "threshold": 0.7499,
-      "coverage": 0.8889,
+      "coverage": 0.8333,
       "accuracyWhenAnswered": 1.0
     },
     {
-      "threshold": 0.7844,
+      "threshold": 0.784,
       "coverage": 0.6111,
       "accuracyWhenAnswered": 0.8182
     },
     {
       "threshold": 0.8055,
-      "coverage": 0.5,
-      "accuracyWhenAnswered": 0.7778
+      "coverage": 0.4444,
+      "accuracyWhenAnswered": 0.875
     },
     {
       "threshold": 0.8531,
@@ -138,8 +138,8 @@
     "totalRowsAvailable": 540420,
     "vectorDim": 1024,
     "indexSizeMb": 225.954,
-    "searchP50Ms": 21.03,
-    "searchP95Ms": 65.082,
+    "searchP50Ms": 14.268,
+    "searchP95Ms": 43.98,
     "estHoursToEmbedAll": 12.094981562351013
   }
 }

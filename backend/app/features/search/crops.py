@@ -73,7 +73,23 @@ _CROPS = [
     (rf"carrot|{_B}गाजर(?! ?(?:गवत|घास))", ("carrot",)),
     (rf"mustard|{_B}(?:मोहरी|सरसों|सरसो)", ("mustard", "raya", "indian rapeseed")),
 ]
-_PATTERNS = [(re.compile(words, re.IGNORECASE), names) for words, names in _CROPS]
+# Marathi and Hindi crop names typed in English letters, and common misspellings.
+_ROMAN = [
+    (r"\bkap(?:us|as|sa\w*|shi)\b", ("cotton",)),
+    (r"\bsoy(?:a ?)?b[ie]a?n\b", ("soybean", "soyabean")),
+    (r"\b(?:kand[ay]\w*|pyaa?j|pyaa?z|onian|onoin)\b", ("onion",)),
+    (r"\b(?:tamatar|tamato|tomoto)\b", ("tomato",)),
+    (r"\bmirch\w*", ("chilli",)),
+    (r"\b(?:ganna|ganne|usala|usavar)\b", ("sugarcane",)),
+    (r"\b(?:harbhar\w*|chana)\b", ("bengal gram", "bengalgram")),
+    (r"\b(?:toor|turi?cha|turivar)\b", ("pigeon pea",)),
+    (r"\b(?:gahu|gehu)\b", ("wheat",)),
+    (r"\b(?:makka|makyav\w*)\b", ("maize",)),
+    (r"\b(?:bhuimug|mungfali)\b", ("groundnut",)),
+    (r"\b(?:haldi|halad)\b", ("turmeric",)),
+    (r"\b(?:vangi|baingan)\b", ("brinjal",)),
+]
+_PATTERNS = [(re.compile(words, re.IGNORECASE), names) for words, names in _CROPS + _ROMAN]
 
 
 def named_crops(query: str) -> tuple[str, ...]:

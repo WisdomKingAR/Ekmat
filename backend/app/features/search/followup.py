@@ -17,6 +17,9 @@ _REFERS = re.compile(
 
 def with_context(query: str, previous: str | None) -> str:
     """The text to search for. Returns the query itself when no context applies."""
+    # A bare crop name answers "which crop?": it joins the question that did not name one.
+    if previous and len(query.split()) <= 2 and named_crops(query) and not named_crops(previous):
+        return f"{query} {previous}"
     if not previous or named_crops(query) or len(query.split()) > MAX_WORDS:
         return query
     if _REFERS.search(query):

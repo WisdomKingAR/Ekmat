@@ -45,6 +45,18 @@ def _most_common(rows: list[Row], attribute: str) -> str | None:
     return counts.most_common(1)[0][0] if counts else None
 
 
+# The crops asked about most in the data, offered when a question names none.
+MAIN_CROPS = ("Cotton (Kapas)", "Soybean (bhat)", "Onion", "Sugarcane (Noble Cane)",
+              "Bengal Gram (Gram/Chick Pea/Kabuli/Chana)", "Pigeon pea (red gram/arhar/tur)", "Wheat",
+              "Maize (Makka)", "Chillies", "Tomato")
+
+
+def crop_question(present: set[str]) -> Question | None:
+    """"Which crop?", with the main crops the index holds. The answer filters like any narrowing."""
+    options = [QuestionOption(value=slug(name), label_en=name, count=0) for name in MAIN_CROPS if name in present]
+    return Question(attribute="cropId", options=options) if len(options) >= 2 else None
+
+
 def pick_question(first: list[Row], second: list[Row], fixed: set[str]) -> Question | None:
     """First attribute, in ATTRIBUTES order and not already fixed, on which the most common
     value of the top two groups differs. Options are the values present in both groups."""
