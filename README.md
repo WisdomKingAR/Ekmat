@@ -2,9 +2,9 @@
 
 **Live demo: https://ekmat-lyart.vercel.app**
 
-**Demo video (66 seconds): [watch it here](extra/ekmat-demo.mp4)**
+**Demo video (66 seconds): [watch it here](https://ekmat-lyart.vercel.app/demo.mp4) (the file is also in [`extra/`](extra/ekmat-demo.mp4))**
 
-<a href="extra/ekmat-demo.mp4"><img src="extra/demo-poster.jpg" alt="Frame from the demo video: Ekmat warns that phorate is banned, in Marathi, Hindi and English" width="600"></a>
+<a href="https://ekmat-lyart.vercel.app/demo.mp4"><img src="extra/demo-poster.jpg" alt="Frame from the demo video: Ekmat warns that phorate is banned, in Marathi, Hindi and English" width="600"></a>
 
 Recorded from the live site, with loading pauses cut. The location shown is simulated.
 
