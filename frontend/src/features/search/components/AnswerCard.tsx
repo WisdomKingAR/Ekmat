@@ -8,6 +8,7 @@ import { keyFacts, methods, tidy } from "../facts";
 import { hazards } from "../safety";
 import { AnswerText } from "./AnswerText";
 import { HazardNote } from "./HazardNote";
+import { ShareButton } from "./ShareButton";
 
 interface AnswerCardProps {
   group: AnswerGroup;
@@ -97,6 +98,7 @@ export function AnswerCard({ group, isTop = false }: AnswerCardProps) {
 
       <footer className="border-t border-[var(--border)] px-4 py-2.5 sm:px-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
         <p className="text-xs text-[var(--text-muted)] break-words">{meta.join(", ")}</p>
+        {!banned && <ShareButton answer={clean} year={group.yearLast} cautions={found.map((h) => h.name)} />}
         {clean !== answerText.trim() && (
           <button type="button" onClick={() => setOriginal((v) => !v)} className="text-xs underline underline-offset-4 py-1 text-[var(--text-muted)] cursor-pointer">
             {original ? UI[lang].tidy : UI[lang].original}

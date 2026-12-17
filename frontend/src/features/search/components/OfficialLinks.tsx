@@ -13,6 +13,12 @@ const TEXT = {
   en: { price: "For market prices, see the official site:", scheme: "For schemes, subsidies, loans and insurance, see the official sites:" },
 };
 
+const CALL = {
+  mr: "किसान कॉल सेंटर (मोफत):",
+  hi: "किसान कॉल सेंटर (मुफ्त):",
+  en: "Kisan Call Centre (toll free):",
+};
+
 const LINKS = {
   price: [{ name: "Agmarknet", url: "https://agmarknet.gov.in/" }],
   scheme: [
@@ -24,10 +30,14 @@ const LINKS = {
 export function OfficialLinks({ query }: { query: string }) {
   const { lang } = useLang();
   const kinds = (["price", "scheme"] as const).filter((kind) => (kind === "price" ? PRICE : SCHEME).test(query));
-  if (kinds.length === 0) return null;
-
   return (
     <div lang={lang} className="mt-2 space-y-2 text-sm text-[var(--text)]">
+      <p>
+        {CALL[lang]}{" "}
+        <a href="tel:18001801551" className="inline-block py-1.5 font-bold underline underline-offset-4 whitespace-nowrap">
+          1800-180-1551
+        </a>
+      </p>
       {kinds.map((kind) => (
         <div key={kind}>
           <p>{TEXT[lang][kind]}</p>
