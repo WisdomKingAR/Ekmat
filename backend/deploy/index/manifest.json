@@ -1,0 +1,23 @@
+{
+  "rowCount": 30000,
+  "vectorDim": 1024,
+  "model": "Param2-Embedding-1.4B",
+  "queryInstruction": "Retrieve text based on user query.",
+  "rowsSha256": "79ac4dc1cbec703a593f7111d7c0c0f9aa0f072d81601767a3c74b2c0a5f8243",
+  "files": {
+    "questions.npy": "3ad81683632d099c15f361e1cef10b2ad52fc34c6ea7691972accc6be5f98f7a",
+    "answers.npy": "d5d7d8e3f0cd4a14a7073ad51a13097a41fa12df5d440aed5d59300c0642909a"
+  },
+  "meta": {
+    "rowsIndexed": 30000,
+    "totalRowsAvailable": 540420,
+    "rowsPerSecond": 12.411483712711599,
+    "estHoursToEmbedAll": 12.094981562351013,
+    "sources": [
+      "kcc_mh_2023.csv",
+      "kcc_mh_2024.csv",
+      "kcc_mh_2025.csv",
+      "kcc_mh_2026_q1.csv"
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-# Unverified: not yet deployed. The index files are not in git and must be shipped separately.
+# Not yet deployed. The index is committed in backend/deploy/index.
 services:
   - type: web
     name: ekmat-api
@@ -17,5 +17,7 @@ services:
         sync: false
       - key: FRONTEND_ORIGIN
         sync: false
+      - key: DATA_DIR
+        value: deploy/index
       - key: TRUST_PROXY
         value: "true"
