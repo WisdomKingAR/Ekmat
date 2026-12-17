@@ -12,7 +12,7 @@ import { HazardNote } from "./HazardNote";
 import { SafetyNote } from "./SafetyNote";
 import { ShareButton } from "./ShareButton";
 
-const PESTICIDE = /कीटकनाशक|बुरशीनाशक|तणनाशक|कीटनाशक|फफूंदनाशक|खरपतवारनाशक|insecticide|fungicide|herbicide|pesticide/i;
+const PESTICIDE = /(?:कीटक|बुरशी|तण|कीट|फफूंद|खरपतवार)[\s\-]*नाशक|insecticide|fungicide|herbicide|pesticide/i;
 const FERTILISER = /^(?:NPK|Urea|DAP|Humic|Trichoderma|Neem)/;
 
 interface AnswerCardProps {
