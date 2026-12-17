@@ -5,7 +5,7 @@ from app.core.errors import ok
 router = APIRouter()
 
 
-@router.get("/health")
+@router.api_route("/health", methods=["GET", "HEAD"])  # uptime monitors send HEAD
 def health(request: Request):
     state = request.app.state
     thresholds = state.thresholds
