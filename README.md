@@ -33,9 +33,8 @@ that keeps answers with different written quantities apart, and the narrowing qu
 
 ## Current state
 
-The event API is connected and was checked on 16 Dec (2048 values per text, list input, query
-instruction honoured). The data file is not in yet, so there is no index. No accuracy or search
-speed number has been measured.
+The event API is connected and checked (query instruction honoured). Vectors are stored cut to 1024
+values. No accuracy number has been measured yet.
 
 ## Run the backend
 
@@ -59,7 +58,7 @@ API docs at http://localhost:8000/docs. Copy `.env.example` to `.env` for the ke
 ## Build the index
 
 ```powershell
-.venv\Scripts\python scripts\ingest.py path\to\kcc.csv
+.venv\Scripts\python scripts\ingest.py data\kcc_mh_2023.csv data\kcc_mh_2024.csv data\kcc_mh_2025.csv data\kcc_mh_2026_q1.csv --limit 30000
 ```
 ```powershell
 .venv\Scripts\python scripts\embed_all.py --probe 200
@@ -87,13 +86,19 @@ The second command writes `data/thresholds.json` (tuned on the `tune` split) and
 
 ## Data and licence
 
-Kisan Call Centre records, Government of India. **The exact file, its URL and its licence are still
-to be recorded here after download.**
+Source: "District wise and month wise queries of farmers in Kisan Call Centre (KCC)", Open Government
+Data Platform India (data.gov.in), released under the National Data Sharing and Accessibility Policy
+(NDSAP). Government of India.
+
+Maharashtra files: 2023, 2024, 2025 (to 29 July) and 2026 (to 20 March), 540,420 calls. A sample of
+30,000 rows is indexed. Left out: weather, market price and scheme calls, incomplete calls, repeated
+call IDs, referral only answers and very long answers. The rules are keyword lists in
+`backend/app/features/indexing/quality.py`, so some rows will be wrongly kept or dropped.
 
 ## Limits
 
 - Old advisor answers can be out of date or wrong. Ekmat shows the year and does not give advice.
-- Maharashtra only.
+- Maharashtra only. The source has no season values, so there is no season filter.
 - The gold set is small. Treat accuracy numbers as indicative.
 - Language detection is a rough script and word rule. Romanised Hindi or Marathi is labelled English.
 - Grouping can still merge answers that differ in words, including doses spelled out as words.

@@ -29,7 +29,7 @@ class SearchService:
     def search(self, request: SearchRequest) -> SearchData:
         started = time.perf_counter()
         vectors = self.embedder.embed([clean(request.query)], kind="query")
-        if vectors.shape != (1, self.corpus.dim):
+        if vectors.ndim != 2 or len(vectors) != 1 or vectors.shape[1] < self.corpus.dim:  # top_k cuts to size
             raise UpstreamError("Embedding reply had the wrong vector size")
         return self._rank(vectors[0], request, self.thresholds, True, started)
 
@@ -42,6 +42,8 @@ class SearchService:
         settings, corpus = self.settings, self.corpus
 
         filters = narrowing.requested_filters(request)
+        if filters["season"] and not any(r.season for r in corpus.rows):
+            filters["season"] = None  # the source has no seasons: filtering would hide everything
         positions = corpus.filter(**filters)
         relaxed = False
         if len(positions) < settings.min_profile_candidates and filters["district_id"]:

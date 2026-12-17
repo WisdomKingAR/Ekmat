@@ -219,7 +219,7 @@ def run_evaluation(corpus: Corpus, embedder, ranker, settings, gold: list[GoldQu
          "a": product_top1(test), "b": product_top1(test, number_guard=False)},
         {"name": "With versus without profile", "metric": "top1",
          "a": product_top1(profiled), "b": product_top1(profiled, with_profile=False)},
-        {"name": "512 versus 2048 dimensions, retrieval only", "metric": "top1",
+        {"name": f"512 versus {corpus.dim} dimensions, retrieval only", "metric": "top1",
          "a": _top1_at(corpus, test, vectors, 512), "b": _top1_at(corpus, test, vectors, corpus.dim)},
     ]
 

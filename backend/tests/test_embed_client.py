@@ -56,3 +56,17 @@ def test_http_failure_hides_key_and_text():
 def test_not_configured():
     with pytest.raises(UpstreamError, match="not configured"):
         Param2Client(Settings(_env_file=None, event_api_url="", event_api_key="")).embed(["a"], "query")
+
+
+def test_a_stalled_query_is_retried_once():
+    calls = []
+
+    def handle(request):
+        calls.append(1)
+        if len(calls) == 1:
+            raise httpx.ReadTimeout("slow", request=request)
+        return httpx.Response(200, json=items((0, [1, 0])))
+
+    config = Settings(_env_file=None, event_api_url="https://example.test/v1/embeddings", event_api_key="test-key")
+    Param2Client(config, transport=httpx.MockTransport(handle)).embed(["a"], "query")
+    assert len(calls) == 2

@@ -17,6 +17,7 @@ QUERY_INSTRUCTION = "Retrieve text based on user query."  # documents get no ins
 MODEL_NAME = "Param2-Embedding-1.4B"
 API_MODEL = "param2-embedding"
 Kind = Literal["query", "document"]
+QUERY_TIMEOUTS_S = (5.0, 9.0)
 
 
 class Embedder(Protocol):
@@ -63,6 +64,16 @@ class Param2Client:
             raise UpstreamError("Embedding reply had missing or repeated items")
         return [item["embedding"] for item in items]
 
+    def _post(self, batch: list[str], kind: Kind) -> httpx.Response:
+        """A query gets a second try when the API stalls. Total stays under the frontend's 15 s."""
+        request = self.build_request(batch, kind)
+        if kind == "query" and len(batch) == 1:
+            try:
+                return self._http.post(**request, timeout=QUERY_TIMEOUTS_S[0])
+            except httpx.TransportError:
+                return self._http.post(**request, timeout=QUERY_TIMEOUTS_S[1])
+        return self._http.post(**request)
+
     def embed(self, texts: list[str], kind: Kind) -> np.ndarray:
         if not texts:
             raise ValueError("embed needs at least one text")
@@ -71,7 +82,7 @@ class Param2Client:
         for start in range(0, len(texts), size):
             batch = texts[start : start + size]
             try:
-                response = self._http.post(**self.build_request(batch, kind))
+                response = self._post(batch, kind)
                 response.raise_for_status()
                 vectors = self.parse_response(response.json())
             except UpstreamError:

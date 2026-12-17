@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -88,8 +89,20 @@ def _load_seconds(path: Path) -> float | None:
         return None
 
 
+def _embed_parallel(embedder, texts, sleep, log, workers: int) -> tuple[np.ndarray, float]:
+    """Several requests at once. Order is preserved. seconds is wall time."""
+    if workers <= 1:
+        return _embed_with_retry(embedder, texts, sleep, log)
+    size = max(1, min(16, len(texts) // workers))
+    chunks = [texts[i : i + size] for i in range(0, len(texts), size)]
+    started = time.perf_counter()
+    with ThreadPoolExecutor(workers) as pool:
+        parts = list(pool.map(lambda c: _embed_with_retry(embedder, c, sleep, log)[0], chunks))
+    return np.vstack(parts), time.perf_counter() - started
+
+
 def _embed_column(label: str, texts: list[str], embedder: Embedder, shard_dir: Path, shard_size: int,
-                  sleep, log) -> tuple[np.ndarray, float | None]:
+                  sleep, log, workers: int = 1) -> tuple[np.ndarray, float | None]:
     """(one vector per input text, seconds spent embedding these shards or None if unknown)."""
     unique = list(dict.fromkeys(texts))
     parts, timings = [], []
@@ -101,7 +114,7 @@ def _embed_column(label: str, texts: list[str], embedder: Embedder, shard_dir: P
         timing = path.with_suffix(".json")
         vectors = _load_shard(path, len(batch))
         if vectors is None:
-            vectors, seconds = _embed_with_retry(embedder, batch, sleep, log)
+            vectors, seconds = _embed_parallel(embedder, batch, sleep, log, workers)
             # timing first: a .npy on disk then always has its timing
             _atomic_write(timing, lambda h: h.write(json.dumps({"seconds": seconds, "texts": len(batch)}).encode()))
             _atomic_write(path, lambda h: np.save(h, vectors))
@@ -139,7 +152,8 @@ def _ingest_meta(data_dir: Path, row_count: int, log) -> tuple[int | None, list 
 
 
 def run_embed_job(data_dir: Path, embedder: Embedder, shard_size: int = 500, answers: bool = True,
-                  sleep: Callable[[float], None] = time.sleep, log: Callable[[str], None] = print) -> dict:
+                  sleep: Callable[[float], None] = time.sleep, log: Callable[[str], None] = print,
+                  workers: int = 1, dim: int | None = None) -> dict:
     """Embed every row and write the index. Returns the manifest meta."""
     if shard_size < 1:
         raise EmbedJobError("--shard-size must be 1 or more")
@@ -149,7 +163,7 @@ def run_embed_job(data_dir: Path, embedder: Embedder, shard_size: int = 500, ans
 
     vectors, seconds = {}, []
     for label, texts in _texts(rows, answers).items():
-        vectors[label], spent = _embed_column(label, texts, embedder, shard_dir, shard_size, sleep, log)
+        vectors[label], spent = _embed_column(label, texts, embedder, shard_dir, shard_size, sleep, log, workers)
         seconds.append(spent)
 
     rate = None if None in seconds or sum(seconds) <= 0 else len(rows) / sum(seconds)
@@ -161,6 +175,8 @@ def run_embed_job(data_dir: Path, embedder: Embedder, shard_size: int = 500, ans
         "estHoursToEmbedAll": available / rate / 3600 if rate and available is not None else None,
         "sources": sources,
     }
+    if dim:  # shards stay full size, so this can be changed without embedding again
+        vectors = {k: v[:, :dim] / np.linalg.norm(v[:, :dim], axis=1, keepdims=True) for k, v in vectors.items()}
     write_corpus(data_dir, rows, vectors["questions"], vectors.get("answers"), meta=meta)
     log(f"index written to {data_dir}: {len(rows)} rows, vector size {vectors['questions'].shape[1]}, "
         + ("speed not measured" if rate is None else f"{rate:.1f} rows/s"))

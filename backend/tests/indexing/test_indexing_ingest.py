@@ -81,7 +81,9 @@ def test_filters_drop_counts_season_and_numeric_crop(tmp_path):
     assert [r.season for r in result.rows] == ["JAYAD", "", "RABI"]
     assert result.rows[0].crop == "" and result.rows[2].month == 0
     assert result.report["dropped"] == {"malformed": 1, "other_state": 1, "empty_question": 1,
-                                        "empty_answer": 1, "bad_year": 1}
+                                        "empty_answer": 1, "bad_year": 1,
+                                        "repeated_call_id": 0, "no_answer": 0, "off_topic": 0,
+                                        "referral_only": 0, "too_long": 0}
     assert result.report["totalRowsRead"] == 8
     assert result.report["totalRowsAvailable"] == 6
     assert result.report["numericCropRows"] == 1

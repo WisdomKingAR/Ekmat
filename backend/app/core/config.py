@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     upstream_timeout_s: float = 10.0
     embed_batch_size: int = 16
 
+    index_dim: int = 1024  # model card: MTEB Indic 79.93 at 1024 against 79.97 at 2048
     top_k: int = 30
     min_profile_candidates: int = 10
     min_group_size: int = 2

@@ -13,12 +13,15 @@ from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
+from app.features.indexing.quality import blank_to_empty, rejection
 from app.core.text import clean, detect_lang
 from app.corpus.fields import COLUMNS, SEASONS, Row
 
 ROWS_FILE = "ingested.jsonl"
 REPORT_FILE = "ingest_report.json"
-DROP_REASONS = ("malformed", "other_state", "empty_question", "empty_answer", "bad_year")
+DROP_REASONS = ("malformed", "other_state", "empty_question", "empty_answer", "bad_year",
+                "repeated_call_id", "no_answer", "off_topic",
+                "referral_only", "too_long")
 _SEASON_ALIASES = {**{s: s for s in SEASONS}, "ZAID": "JAYAD"}
 
 csv.field_size_limit(10_000_000)
@@ -75,10 +78,20 @@ def _row_id(key: tuple[str, ...]) -> str:
 
 
 def _sample(rows: list, limit: int) -> list:
-    """Every (len/limit)th row: deterministic and spread over the whole input."""
+    """All rows of the newest year, then every nth older row ordered by crop and query type,
+    so each crop keeps its share. Deterministic. Proportional, so agreement shares survive."""
     if limit >= len(rows):
         return rows
-    return [rows[i * len(rows) // limit] for i in range(limit)]
+
+    def every_nth(group: list, count: int) -> list:
+        ordered = sorted(group, key=lambda r: (r.crop, r.query_type))
+        return [ordered[i * len(ordered) // count] for i in range(count)]
+
+    newest = max(r.year for r in rows)
+    recent = [r for r in rows if r.year == newest]
+    if len(recent) >= limit:
+        return every_nth(recent, limit)
+    return recent + every_nth([r for r in rows if r.year != newest], limit - len(recent))
 
 
 def ingest(paths: list[Path], state: str = "Maharashtra", encoding: str = "utf-8-sig",
@@ -98,10 +111,13 @@ def ingest(paths: list[Path], state: str = "Maharashtra", encoding: str = "utf-8
     dropped = dict.fromkeys(DROP_REASONS, 0)
     total = available = 0
     merged: dict[tuple[str, ...], dict] = {}
+    seen_calls: set[str] = set()
 
     for path, width, positions in layouts:
         records = _records(path, encoding)
-        next(records)
+        header = next(records)
+        # Overlapping downloads repeat calls; counting one twice would fake agreement.
+        call_id = header.index("KCCCallID") if "KCCCallID" in header else None
         for record in records:
             total += 1
             if len(record) != width:  # usually an unquoted comma, which would cut the answer short
@@ -112,6 +128,11 @@ def ingest(paths: list[Path], state: str = "Maharashtra", encoding: str = "utf-8
                 dropped["other_state"] += 1
                 continue
             available += 1
+            if call_id is not None and record[call_id].strip():
+                if record[call_id].strip() in seen_calls:
+                    dropped["repeated_call_id"] += 1
+                    continue
+                seen_calls.add(record[call_id].strip())
             question, answer = clean(raw["question"]), clean(raw["answer"])
             if not question:
                 dropped["empty_question"] += 1
@@ -123,6 +144,12 @@ def ingest(paths: list[Path], state: str = "Maharashtra", encoding: str = "utf-8
             if not re.fullmatch(r"\d{4}", year_text):
                 dropped["bad_year"] += 1
                 continue
+            reason = rejection(question, answer, raw["query_type"])
+            if reason:
+                dropped[reason] += 1
+                continue
+            for name in ("district", "crop", "category", "query_type"):
+                raw[name] = blank_to_empty(raw[name])
             year = int(year_text)
             month = int(month_text) if re.fullmatch(r"\d{1,2}", month_text) else 0
             month = month if 1 <= month <= 12 else 0

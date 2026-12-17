@@ -136,7 +136,7 @@ class Corpus:
     def top_k(self, vector: np.ndarray, positions: np.ndarray, k: int,
               dim: int | None = None) -> list[tuple[int, float]]:
         """Best (position, score) among positions, highest first, against question vectors."""
-        if vector.shape != (self.dim,):
+        if vector.ndim != 1 or len(vector) < self.dim:  # longer vectors are cut to fit
             raise CorpusError("query vector size does not match the index")
         if len(positions) == 0:
             return []

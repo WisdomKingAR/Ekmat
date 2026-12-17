@@ -34,7 +34,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"dropped {reason}: {count}")
         print(f"merged duplicates: {report['duplicatesMerged']}")
         if report["numericCropRows"]:
-            print(f"warning: {report['numericCropRows']} rows have a numeric code as crop (kept as is)")
+            print(f"warning: {report['numericCropRows']} rows have a numeric code as crop (shown with no crop)")
         if not result.rows:
             print("No rows left, nothing written. Check --state and the counts above.", file=sys.stderr)
             return 1

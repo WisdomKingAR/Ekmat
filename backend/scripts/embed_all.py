@@ -22,6 +22,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data-dir", type=Path, help="folder holding ingested.jsonl (default: the data folder)")
     parser.add_argument("--shard-size", type=int, default=500)
     parser.add_argument("--no-answers", action="store_true")
+    parser.add_argument("--workers", type=int, default=8, help="parallel API requests")
     parser.add_argument("--probe", type=int, metavar="N", help="time the first N rows and write nothing")
     args = parser.parse_args(argv)
 
@@ -35,7 +36,8 @@ def main(argv: list[str] | None = None) -> int:
             _say(f"{result.rows} rows ({result.texts} texts): seconds {result.seconds:.2f}, "
                  f"rows per second {speed}, vector size {result.vector_dim}")
         else:
-            run_embed_job(data_dir, embedder, shard_size=args.shard_size, answers=not args.no_answers, log=_say)
+            run_embed_job(data_dir, embedder, shard_size=args.shard_size, answers=not args.no_answers, log=_say,
+                          workers=args.workers, dim=settings.index_dim)
         return 0
     except EmbedJobError as exc:
         print(exc, file=sys.stderr)
