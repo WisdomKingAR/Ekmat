@@ -104,6 +104,8 @@ answers and very long answers were left out by keyword rules.
 
 - Backend, data, evaluation and deployment: Aaryan Raorane.
 - Frontend design: Tejas.
+- The farmer picture on the home page is AI generated artwork, not a real person. It is decoration;
+  no image model runs in the product.
 - Evaluation questions by Tejas, translated and labelled by Aaryan, with AI help.
 - The code was written with AI coding tools (Claude Code). No AI model other than Param 2 Embedding
   runs inside the product.
