@@ -10,6 +10,9 @@ nothing is close enough, or the question is not about a crop problem, it says so
 
 It never writes text. Every answer on screen is a stored advisor answer.
 
+All code is in [`backend/`](backend/) (API, data scripts, tests) and [`frontend/`](frontend/) (web app). Together they
+are the source folder of this repo. Test queries and results are in [`evaluation/`](evaluation/README.md).
+
 ## The problem and who it is for
 
 A farmer in Maharashtra with a pest on the crop today has call centre answers from years of earlier
@@ -142,7 +145,7 @@ To rebuild the index from the source files, run `scripts/ingest.py` then `script
 Platform India (data.gov.in), Government of India, released under the National Data Sharing and
 Accessibility Policy (NDSAP).
 
-Maharashtra: 2023, 2024, 2025 (to 29 July) and 2026 (to 20 March), 540,420 calls. A sample of 50,000
+Maharashtra: 2023, 2024, 2025 (to 29 July) and 2026 (to 20 March), 540,420 records (536,752 calls once repeated call IDs are removed). A sample of 50,000
 rows is indexed. The first 30,000 were sampled, then 20,000 more were picked (`scripts/grow_index.py`)
 so that the mix of years, crops and query types is closer to that of all the usable rows. Weather, price and scheme calls, incomplete calls, repeated call IDs, referral only
 answers and very long answers were left out by keyword rules.
@@ -157,7 +160,6 @@ removed. Otherwise answers are unchanged. Run that script again after rebuilding
 - Maharashtra only. The source has no season values, so there is no season filter.
 - The crop rule knows about 60 crops, matched by name. Other crops and other spellings are not filtered.
 - Romanised Hindi or Marathi is treated as English.
-- One farmer interview informed the design.
 
 ## Licence
 
@@ -165,10 +167,10 @@ The code is under the MIT licence ([LICENSE](LICENSE)). The data keeps its own t
 
 ## Credits
 
-- Backend, data, evaluation and deployment: Aaryan Raorane.
-- Frontend design: Tejas.
+- Backend, data, evaluation and deployment: Aaryan Nandkishor Raorane.
+- Frontend design: Tejas Sharad Kute.
 - The farmer picture on the home page is AI generated artwork, not a real person. It is decoration;
   no image model runs in the product.
-- Evaluation questions by Tejas, translated and labelled by Aaryan, with AI help.
+- Evaluation questions by Tejas Sharad Kute, translated and labelled by Aaryan Nandkishor Raorane, with AI help.
 - The code was written with AI coding tools (Claude Code). No AI model other than Param 2 Embedding
   runs inside the product.
